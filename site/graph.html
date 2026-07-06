@@ -18,9 +18,24 @@
   </script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="index.html">Notes</a>
+        <a href="tags/index.html">Tags</a>
+        <a href="graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -184,25 +199,17 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="index.html">Notes</a>
-            <a href="tags/index.html">Tags</a>
-            <a href="graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
-  <div class="page-title">
+  <header class="page-title">
     <h1>Dependency Graph</h1>
     <p>Edges point from a used result to the item that depends on it.</p>
-  </div>
-  <div class="graph-panel">
+  </header>
+  <section class="graph-panel">
+    <div class="graph-note">
+      <strong>Dependency direction</strong>
+      <p><code>A --&gt; B</code> means B uses A.</p>
+    </div>
     <pre class="mermaid">graph TD
     metric-space["Metric space"]
     open-ball["Open ball"]
@@ -255,7 +262,7 @@
     closed-interval-example --> rectangle-compact-exercise
     heine-borel --> closed-bounded-not-compact-exercise
     metric-space --> closed-bounded-not-compact-exercise</pre>
-  </div>
+  </section>
           </main>
         </div>
       </div>

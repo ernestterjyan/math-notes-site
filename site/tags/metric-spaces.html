@@ -14,9 +14,24 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="../index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="../index.html">Notes</a>
+        <a href="../tags/index.html">Tags</a>
+        <a href="../graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="../index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -180,29 +195,17 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="../index.html">Notes</a>
-            <a href="../tags/index.html">Tags</a>
-            <a href="../graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
-  <div class="page-title">
+  <header class="page-title">
     <h1>metric-spaces</h1>
     <p>4 notes tagged with metric-spaces.</p>
-  </div>
+  </header>
   <div class="item-list">
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.1</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.1</span>        </div>
         <h2><a href="../items/metric-space.html">Metric space</a></h2>
         <div class="body-content"><p>A metric space is a pair $(X,d)$ where $d:X\times X\to \mathbb{R}_{\ge 0}$ is positive, symmetric, and satisfies the triangle inequality.</p></div>
         <div class="tag-row">
@@ -213,8 +216,8 @@
       </article>
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.2</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.2</span>        </div>
         <h2><a href="../items/open-ball.html">Open ball</a></h2>
         <div class="body-content"><p>For $x\in X$ and $r&gt;0$, the open ball is $B_r(x)=\{y\in X:d(x,y)&lt;r\}$.</p></div>
         <div class="tag-row">
@@ -224,8 +227,8 @@
       </article>
       <article class="note-card note-notation">
         <div class="card-meta">
-          <span class="item-type">notation</span>
-<span>1.7</span>        </div>
+          <span class="item-type type-notation">notation</span>
+<span class="item-number">1.7</span>        </div>
         <h2><a href="../items/closed-ball-notation.html">Closed ball notation</a></h2>
         <div class="body-content"><p>We write $\overline{B}_r(x)=\{y\in X:d(x,y)\le r\}$ for the closed ball of radius $r$ around $x$.</p></div>
         <div class="tag-row">
@@ -235,8 +238,8 @@
       </article>
       <article class="note-card note-exercise">
         <div class="card-meta">
-          <span class="item-type">exercise</span>
-<span>4.5</span>        </div>
+          <span class="item-type type-exercise">exercise</span>
+<span class="item-number">4.5</span>        </div>
         <h2><a href="../items/closed-bounded-not-compact-exercise.html">Closed and bounded need not be compact</a></h2>
         <div class="body-content"><p>Give a metric space in which some closed and bounded subset is not compact.</p></div>
         <div class="tag-row">

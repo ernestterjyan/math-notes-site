@@ -14,9 +14,24 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="../index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="../index.html">Notes</a>
+        <a href="../tags/index.html">Tags</a>
+        <a href="../graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="../index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -180,18 +195,6 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="../index.html">Notes</a>
-            <a href="../tags/index.html">Tags</a>
-            <a href="../graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -205,41 +208,51 @@
   </nav>
 
   <article class="item-page note-definition">
-    <div class="card-meta">
-      <span class="item-type">definition</span>
-<span>1.2</span><span>examples/topology/notes.tex</span>    </div>
-    <h1>Open ball</h1>
-    <div class="body-content"><p>For $x\in X$ and $r&gt;0$, the open ball is $B_r(x)=\{y\in X:d(x,y)&lt;r\}$.</p></div>
+    <div class="item-header">
+      <div class="card-meta">
+        <span class="item-type type-definition">definition</span>
+<span class="item-number">1.2</span><span class="source-file">examples/topology/notes.tex</span>      </div>
+      <h1>Open ball</h1>
+        <div class="tag-row">
+            <a class="tag" href="../tags/metric-spaces.html">metric-spaces</a>
+            <a class="tag" href="../tags/open-sets.html">open-sets</a>
+        </div>
+    </div>
+
+    <section class="item-body-card">
+      <div class="body-content"><p>For $x\in X$ and $r&gt;0$, the open ball is $B_r(x)=\{y\in X:d(x,y)&lt;r\}$.</p></div>
+    </section>
+
   </article>
           </main>
   <aside class="right-sidebar" aria-label="Item metadata">
     <section>
-      <h2>Tags</h2>
-      <div class="tag-row stacked">
-          <a class="tag" href="../tags/metric-spaces.html">metric-spaces</a>
-          <a class="tag" href="../tags/open-sets.html">open-sets</a>
-      </div>
-    </section>
-    <section>
-      <h2>Same Section</h2>
-      <ul class="meta-list">
+      <h2>In this section</h2>
+      <ul class="meta-list section-list">
+        <li><a class="current-item" href="open-ball.html">Open ball</a></li>
           <li><a href="metric-space.html">Metric space</a></li>
           <li><a href="closed-set.html">Closed subset</a></li>
           <li><a href="bounded-subset.html">Bounded subset of Rn</a></li>
       </ul>
     </section>
     <section>
-      <h2>Uses</h2>
+      <h2>Dependencies</h2>
+      <h3>Uses</h3>
       <ul class="meta-list">
           <li><a href="metric-space.html">Metric space</a></li>
       </ul>
-    </section>
-    <section>
-      <h2>Used By</h2>
+      <h3>Used by</h3>
       <ul class="meta-list">
           <li><a href="bounded-subset.html">Bounded subset of Rn</a></li>
           <li><a href="closed-complement-exercise.html">Closed complements</a></li>
       </ul>
+    </section>
+    <section>
+      <h2>Tags</h2>
+      <div class="tag-row stacked">
+          <a class="tag" href="../tags/metric-spaces.html">metric-spaces</a>
+          <a class="tag" href="../tags/open-sets.html">open-sets</a>
+      </div>
     </section>
   </aside>
         </div>

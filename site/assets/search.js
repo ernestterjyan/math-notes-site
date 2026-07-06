@@ -6,7 +6,8 @@
     return;
   }
 
-  const prefix = document.querySelector("link[rel='stylesheet']").getAttribute("href").startsWith("../") ? "../" : "";
+  const stylesheet = document.querySelector("link[rel='stylesheet']");
+  const prefix = stylesheet && stylesheet.getAttribute("href").startsWith("../") ? "../" : "";
   let entries = [];
 
   fetch(`${prefix}search.json`)
@@ -17,6 +18,15 @@
     .catch(() => {
       entries = [];
     });
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
 
   function render(matches) {
     if (matches.length === 0) {
@@ -29,12 +39,12 @@
     results.innerHTML = matches
       .slice(0, 8)
       .map((entry) => {
-        const tags = entry.tags.map((tag) => `<span>${tag}</span>`).join("");
+        const tags = entry.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("");
         return `
-          <a class="search-result" href="${prefix}${entry.url}">
-            <strong>${entry.title}</strong>
-            <em>${entry.type}</em>
-            <p>${entry.text}</p>
+          <a class="search-result" href="${prefix}${escapeHtml(entry.url)}">
+            <strong>${escapeHtml(entry.title)}</strong>
+            <em>${escapeHtml(entry.type)}</em>
+            <p>${escapeHtml(entry.text)}</p>
             <div>${tags}</div>
           </a>
         `;
@@ -57,6 +67,18 @@
     });
 
     render(matches);
+  });
+
+  input.addEventListener("focus", () => {
+    if (input.value.trim().length >= 2) {
+      input.dispatchEvent(new Event("input"));
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      results.hidden = true;
+    }
   });
 
   document.addEventListener("click", (event) => {

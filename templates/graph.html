@@ -10,11 +10,15 @@
 {% endblock %}
 
 {% block content %}
-  <div class="page-title">
+  <header class="page-title">
     <h1>Dependency Graph</h1>
     <p>Edges point from a used result to the item that depends on it.</p>
-  </div>
-  <div class="graph-panel">
+  </header>
+  <section class="graph-panel">
+    <div class="graph-note">
+      <strong>Dependency direction</strong>
+      <p><code>A --&gt; B</code> means B uses A.</p>
+    </div>
     <pre class="mermaid">{{ graph_definition | safe }}</pre>
-  </div>
+  </section>
 {% endblock %}

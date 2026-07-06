@@ -6,16 +6,16 @@
 {% block title %}Tag: {{ tag }}{% endblock %}
 
 {% block content %}
-  <div class="page-title">
+  <header class="page-title">
     <h1>{{ tag }}</h1>
     <p>{{ items | length }} notes tagged with {{ tag }}.</p>
-  </div>
+  </header>
   <div class="item-list">
     {% for item in items %}
       <article class="note-card note-{{ item.type }}">
         <div class="card-meta">
-          <span class="item-type">{{ item.type }}</span>
-          {% if item.number %}<span>{{ item.number }}</span>{% endif %}
+          <span class="item-type type-{{ item.type }}">{{ item.type }}</span>
+          {% if item.number %}<span class="item-number">{{ item.number }}</span>{% endif %}
         </div>
         <h2><a href="../{{ item.id | item_url }}">{{ item.title }}</a></h2>
         <div class="body-content">{{ item.body | safe }}</div>

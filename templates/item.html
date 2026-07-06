@@ -17,13 +17,26 @@
   </nav>
 
   <article class="item-page note-{{ item.type }}">
-    <div class="card-meta">
-      <span class="item-type">{{ item.type }}</span>
-      {% if item.number %}<span>{{ item.number }}</span>{% endif %}
-      {% if item.source_file %}<span>{{ item.source_file }}</span>{% endif %}
+    <div class="item-header">
+      <div class="card-meta">
+        <span class="item-type type-{{ item.type }}">{{ item.type }}</span>
+        {% if item.number %}<span class="item-number">{{ item.number }}</span>{% endif %}
+        {% if item.source_file %}<span class="source-file">{{ item.source_file }}</span>{% endif %}
+      </div>
+      <h1>{{ item.title }}</h1>
+      {% if item.tags %}
+        <div class="tag-row">
+          {% for tag in item.tags %}
+            <a class="tag" href="../{{ tag | tag_url }}">{{ tag }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
-    <h1>{{ item.title }}</h1>
-    <div class="body-content">{{ item.body | safe }}</div>
+
+    <section class="item-body-card">
+      <div class="body-content">{{ item.body | safe }}</div>
+    </section>
+
     {% if item.proof %}
       <details class="proof-toggle" open>
         <summary>Proof</summary>
@@ -42,6 +55,34 @@
 {% block right_sidebar %}
   <aside class="right-sidebar" aria-label="Item metadata">
     <section>
+      <h2>In this section</h2>
+      <ul class="meta-list section-list">
+        <li><a class="current-item" href="{{ item.id }}.html">{{ item.title }}</a></li>
+        {% for section_item in section_items %}
+          <li><a href="{{ section_item.id }}.html">{{ section_item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>Dependencies</h2>
+      <h3>Uses</h3>
+      <ul class="meta-list">
+        {% for dependency in dependencies %}
+          <li><a href="{{ dependency.id }}.html">{{ dependency.title }}</a></li>
+        {% else %}
+          <li>No dependencies.</li>
+        {% endfor %}
+      </ul>
+      <h3>Used by</h3>
+      <ul class="meta-list">
+        {% for dependent in used_by %}
+          <li><a href="{{ dependent.id }}.html">{{ dependent.title }}</a></li>
+        {% else %}
+          <li>No reverse dependencies.</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
       <h2>Tags</h2>
       <div class="tag-row stacked">
         {% for tag in item.tags %}
@@ -50,36 +91,6 @@
           <p>No tags.</p>
         {% endfor %}
       </div>
-    </section>
-    <section>
-      <h2>Same Section</h2>
-      <ul class="meta-list">
-        {% for section_item in section_items %}
-          <li><a href="{{ section_item.id }}.html">{{ section_item.title }}</a></li>
-        {% else %}
-          <li>No neighboring items.</li>
-        {% endfor %}
-      </ul>
-    </section>
-    <section>
-      <h2>Uses</h2>
-      <ul class="meta-list">
-        {% for dependency in dependencies %}
-          <li><a href="{{ dependency.id }}.html">{{ dependency.title }}</a></li>
-        {% else %}
-          <li>No dependencies.</li>
-        {% endfor %}
-      </ul>
-    </section>
-    <section>
-      <h2>Used By</h2>
-      <ul class="meta-list">
-        {% for dependent in used_by %}
-          <li><a href="{{ dependent.id }}.html">{{ dependent.title }}</a></li>
-        {% else %}
-          <li>No reverse dependencies.</li>
-        {% endfor %}
-      </ul>
     </section>
   </aside>
 {% endblock %}

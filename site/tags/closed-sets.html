@@ -14,9 +14,24 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="../index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="../index.html">Notes</a>
+        <a href="../tags/index.html">Tags</a>
+        <a href="../graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="../index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -180,29 +195,17 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="../index.html">Notes</a>
-            <a href="../tags/index.html">Tags</a>
-            <a href="../graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
-  <div class="page-title">
+  <header class="page-title">
     <h1>closed-sets</h1>
     <p>6 notes tagged with closed-sets.</p>
-  </div>
+  </header>
   <div class="item-list">
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.3</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.3</span>        </div>
         <h2><a href="../items/closed-set.html">Closed subset</a></h2>
         <div class="body-content"><p>A subset $F\subseteq X$ is closed if it contains the limit of every convergent sequence with terms in $F$.</p></div>
         <div class="tag-row">
@@ -212,8 +215,8 @@
       </article>
       <article class="note-card note-example">
         <div class="card-meta">
-          <span class="item-type">example</span>
-<span>2.2</span>        </div>
+          <span class="item-type type-example">example</span>
+<span class="item-number">2.2</span>        </div>
         <h2><a href="../items/closed-interval-example.html">Closed intervals are closed</a></h2>
         <div class="body-content"><p>The interval $[a,b]\subset \mathbb{R}$ is closed because limits preserve the inequalities $a\le x\le b$.</p></div>
         <div class="tag-row">
@@ -224,8 +227,8 @@
       </article>
       <article class="note-card note-theorem">
         <div class="card-meta">
-          <span class="item-type">theorem</span>
-<span>3.1</span>        </div>
+          <span class="item-type type-theorem">theorem</span>
+<span class="item-number">3.1</span>        </div>
         <h2><a href="../items/compact-hausdorff-closed.html">Compact subsets of Hausdorff spaces are closed</a></h2>
         <div class="body-content"><p>If $K$ is compact and $X$ is Hausdorff, then $K$ is closed in $X$.</p></div>
         <div class="tag-row">
@@ -236,8 +239,8 @@
       </article>
       <article class="note-card note-proposition">
         <div class="card-meta">
-          <span class="item-type">proposition</span>
-<span>3.2</span>        </div>
+          <span class="item-type type-proposition">proposition</span>
+<span class="item-number">3.2</span>        </div>
         <h2><a href="../items/closed-subsets.html">Closed subsets of compact spaces are compact</a></h2>
         <div class="body-content"><p>If $X$ is compact and $F\subseteq X$ is closed, then $F$ is compact.</p></div>
         <div class="tag-row">
@@ -247,8 +250,8 @@
       </article>
       <article class="note-card note-lemma">
         <div class="card-meta">
-          <span class="item-type">lemma</span>
-<span>3.4</span>        </div>
+          <span class="item-type type-lemma">lemma</span>
+<span class="item-number">3.4</span>        </div>
         <h2><a href="../items/closed-bounded-sequentially-compact.html">Closed and bounded subsets of Rn are sequentially compact</a></h2>
         <div class="body-content"><p>Every sequence in a closed and bounded subset of $\mathbb{R}^n$ has a subsequence converging to a point of the subset.</p></div>
         <div class="tag-row">
@@ -261,8 +264,8 @@
       </article>
       <article class="note-card note-exercise">
         <div class="card-meta">
-          <span class="item-type">exercise</span>
-<span>4.1</span>        </div>
+          <span class="item-type type-exercise">exercise</span>
+<span class="item-number">4.1</span>        </div>
         <h2><a href="../items/closed-complement-exercise.html">Closed complements</a></h2>
         <div class="body-content"><p>Show that a subset of a metric space is closed if and only if its complement is open.</p></div>
         <div class="tag-row">

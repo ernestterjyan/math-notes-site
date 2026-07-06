@@ -14,9 +14,24 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="../index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="../index.html">Notes</a>
+        <a href="../tags/index.html">Tags</a>
+        <a href="../graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="../index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -180,18 +195,6 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="../index.html">Notes</a>
-            <a href="../tags/index.html">Tags</a>
-            <a href="../graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -205,25 +208,29 @@
   </nav>
 
   <article class="item-page note-definition">
-    <div class="card-meta">
-      <span class="item-type">definition</span>
-<span>1.6</span><span>examples/topology/notes.tex</span>    </div>
-    <h1>Compact space</h1>
-    <div class="body-content"><p>A topological space $X$ is compact if every open cover of $X$ has a finite subcover.</p></div>
+    <div class="item-header">
+      <div class="card-meta">
+        <span class="item-type type-definition">definition</span>
+<span class="item-number">1.6</span><span class="source-file">examples/topology/notes.tex</span>      </div>
+      <h1>Compact space</h1>
+        <div class="tag-row">
+            <a class="tag" href="../tags/topology.html">topology</a>
+            <a class="tag" href="../tags/compactness.html">compactness</a>
+            <a class="tag" href="../tags/open-covers.html">open-covers</a>
+        </div>
+    </div>
+
+    <section class="item-body-card">
+      <div class="body-content"><p>A topological space $X$ is compact if every open cover of $X$ has a finite subcover.</p></div>
+    </section>
+
   </article>
           </main>
   <aside class="right-sidebar" aria-label="Item metadata">
     <section>
-      <h2>Tags</h2>
-      <div class="tag-row stacked">
-          <a class="tag" href="../tags/topology.html">topology</a>
-          <a class="tag" href="../tags/compactness.html">compactness</a>
-          <a class="tag" href="../tags/open-covers.html">open-covers</a>
-      </div>
-    </section>
-    <section>
-      <h2>Same Section</h2>
-      <ul class="meta-list">
+      <h2>In this section</h2>
+      <ul class="meta-list section-list">
+        <li><a class="current-item" href="compact-space.html">Compact space</a></li>
           <li><a href="closed-ball-notation.html">Closed ball notation</a></li>
           <li><a href="finite-spaces-compact.html">Finite spaces are compact</a></li>
           <li><a href="closed-interval-example.html">Closed intervals are closed</a></li>
@@ -233,19 +240,26 @@
       </ul>
     </section>
     <section>
-      <h2>Uses</h2>
+      <h2>Dependencies</h2>
+      <h3>Uses</h3>
       <ul class="meta-list">
           <li>No dependencies.</li>
       </ul>
-    </section>
-    <section>
-      <h2>Used By</h2>
+      <h3>Used by</h3>
       <ul class="meta-list">
           <li><a href="finite-spaces-compact.html">Finite spaces are compact</a></li>
           <li><a href="compact-hausdorff-closed.html">Compact subsets of Hausdorff spaces are closed</a></li>
           <li><a href="closed-subsets.html">Closed subsets of compact spaces are compact</a></li>
           <li><a href="finite-union-compact-exercise.html">Finite unions of compact sets</a></li>
       </ul>
+    </section>
+    <section>
+      <h2>Tags</h2>
+      <div class="tag-row stacked">
+          <a class="tag" href="../tags/topology.html">topology</a>
+          <a class="tag" href="../tags/compactness.html">compactness</a>
+          <a class="tag" href="../tags/open-covers.html">open-covers</a>
+      </div>
     </section>
   </aside>
         </div>

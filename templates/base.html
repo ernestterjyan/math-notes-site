@@ -15,9 +15,24 @@
     {% block head %}{% endblock %}
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="{{ nav_prefix | default('') }}index.html">
+        <span class="app-mark">∑</span>
+        <span>{{ site.courses[0].title if site.courses else "Math Notes" }}</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="{{ nav_prefix | default('') }}index.html">Notes</a>
+        <a href="{{ nav_prefix | default('') }}tags/index.html">Tags</a>
+        <a href="{{ nav_prefix | default('') }}graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="{{ nav_prefix | default('') }}index.html">math-notes-site</a>
         <nav class="course-nav">
           {% for course in site.courses %}
             <section class="course-block">
@@ -51,18 +66,6 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="{{ nav_prefix | default('') }}index.html">Notes</a>
-            <a href="{{ nav_prefix | default('') }}tags/index.html">Tags</a>
-            <a href="{{ nav_prefix | default('') }}graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
             {% block content %}{% endblock %}

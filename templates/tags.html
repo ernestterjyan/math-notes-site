@@ -6,10 +6,10 @@
 {% block title %}Tags{% endblock %}
 
 {% block content %}
-  <div class="page-title">
+  <header class="page-title">
     <h1>Tags</h1>
     <p>{{ tags | length }} topic labels in this dataset.</p>
-  </div>
+  </header>
   <div class="tag-index">
     {% for tag, tag_items in tags.items() %}
       <a class="tag-index-row" href="{{ tag }}.html">

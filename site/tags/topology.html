@@ -14,9 +14,24 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="../index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="../index.html">Notes</a>
+        <a href="../tags/index.html">Tags</a>
+        <a href="../graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="../index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -180,29 +195,17 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="../index.html">Notes</a>
-            <a href="../tags/index.html">Tags</a>
-            <a href="../graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
-  <div class="page-title">
+  <header class="page-title">
     <h1>topology</h1>
     <p>3 notes tagged with topology.</p>
-  </div>
+  </header>
   <div class="item-list">
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.1</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.1</span>        </div>
         <h2><a href="../items/metric-space.html">Metric space</a></h2>
         <div class="body-content"><p>A metric space is a pair $(X,d)$ where $d:X\times X\to \mathbb{R}_{\ge 0}$ is positive, symmetric, and satisfies the triangle inequality.</p></div>
         <div class="tag-row">
@@ -213,8 +216,8 @@
       </article>
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.5</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.5</span>        </div>
         <h2><a href="../items/hausdorff-space.html">Hausdorff space</a></h2>
         <div class="body-content"><p>A topological space $X$ is Hausdorff if for every $x\ne y$ there are disjoint open sets $U,V$ with $x\in U$ and $y\in V$.</p></div>
         <div class="tag-row">
@@ -225,8 +228,8 @@
       </article>
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.6</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.6</span>        </div>
         <h2><a href="../items/compact-space.html">Compact space</a></h2>
         <div class="body-content"><p>A topological space $X$ is compact if every open cover of $X$ has a finite subcover.</p></div>
         <div class="tag-row">

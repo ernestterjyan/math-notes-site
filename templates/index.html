@@ -4,23 +4,28 @@
 
 {% block content %}
   {% for course in site.courses %}
-    <div class="page-title">
+    <header class="page-title">
       <h1>{{ course.title }}</h1>
       <p>{{ items | length }} notes across {{ course.chapters | length }} chapters.</p>
-    </div>
+    </header>
 
     {% for chapter in course.chapters %}
       <section id="{{ chapter.id }}" class="chapter-section">
-        <h2>{% if chapter.number %}<span>{{ chapter.number }}</span>{% endif %}{{ chapter.title }}</h2>
+        <header class="chapter-heading">
+          <h2>{% if chapter.number %}<span>{{ chapter.number }}</span>{% endif %}{{ chapter.title }}</h2>
+        </header>
         {% for section in chapter.sections %}
           <section id="{{ section.id }}" class="note-section">
-            <h3>{% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}</h3>
+            <header class="section-heading">
+              <h3>{% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}</h3>
+              <p>{{ section.items | length }} items</p>
+            </header>
             <div class="item-list">
               {% for item in section.items %}
                 <article class="note-card note-{{ item.type }}">
                   <div class="card-meta">
-                    <span class="item-type">{{ item.type }}</span>
-                    {% if item.number %}<span>{{ item.number }}</span>{% endif %}
+                    <span class="item-type type-{{ item.type }}">{{ item.type }}</span>
+                    {% if item.number %}<span class="item-number">{{ item.number }}</span>{% endif %}
                   </div>
                   <h4><a href="{{ item.id | item_url }}">{{ item.title }}</a></h4>
                   <div class="body-content">{{ item.body | safe }}</div>

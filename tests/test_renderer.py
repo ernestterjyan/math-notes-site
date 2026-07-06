@@ -68,4 +68,4 @@ def test_renderer_item_page_includes_breadcrumb(tmp_path: Path) -> None:
     assert "2. Compactness" in html
     assert "2.2 Euclidean Compactness" in html
     assert "Heine--Borel Theorem" in html
-    assert "Same Section" in html
+    assert "In this section" in html

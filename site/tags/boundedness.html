@@ -14,9 +14,24 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   </head>
   <body>
+    <header class="app-topbar">
+      <a class="app-title" href="../index.html">
+        <span class="app-mark">∑</span>
+        <span>Topology</span>
+      </a>
+      <div class="search-box" role="search">
+        <input id="site-search" type="search" placeholder="Search notes" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <nav class="top-links" aria-label="Site views">
+        <a href="../index.html">Notes</a>
+        <a href="../tags/index.html">Tags</a>
+        <a href="../graph.html">Graph</a>
+      </nav>
+    </header>
+
     <div class="site-shell">
       <aside class="left-sidebar" aria-label="Courses and sections">
-        <a class="brand" href="../index.html">math-notes-site</a>
         <nav class="course-nav">
             <section class="course-block">
               <h2>Topology</h2>
@@ -180,29 +195,17 @@
       </aside>
 
       <div class="main-column">
-        <header class="topbar">
-          <div class="search-box" role="search">
-            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
-          <nav class="top-links" aria-label="Site views">
-            <a href="../index.html">Notes</a>
-            <a href="../tags/index.html">Tags</a>
-            <a href="../graph.html">Graph</a>
-          </nav>
-        </header>
-
         <div class="content-frame">
           <main class="content">
-  <div class="page-title">
+  <header class="page-title">
     <h1>boundedness</h1>
     <p>5 notes tagged with boundedness.</p>
-  </div>
+  </header>
   <div class="item-list">
       <article class="note-card note-definition">
         <div class="card-meta">
-          <span class="item-type">definition</span>
-<span>1.4</span>        </div>
+          <span class="item-type type-definition">definition</span>
+<span class="item-number">1.4</span>        </div>
         <h2><a href="../items/bounded-subset.html">Bounded subset of Rn</a></h2>
         <div class="body-content"><p>A subset $A\subseteq \mathbb{R}^n$ is bounded if there is $R&gt;0$ such that $A\subseteq B_R(0)$.</p></div>
         <div class="tag-row">
@@ -212,8 +215,8 @@
       </article>
       <article class="note-card note-example">
         <div class="card-meta">
-          <span class="item-type">example</span>
-<span>2.3</span>        </div>
+          <span class="item-type type-example">example</span>
+<span class="item-number">2.3</span>        </div>
         <h2><a href="../items/bounded-box-example.html">Boxes in Rn are bounded</a></h2>
         <div class="body-content"><p>The box $[a_1,b_1]\times\cdots\times[a_n,b_n]$ is bounded in $\mathbb{R}^n$.</p></div>
         <div class="tag-row">
@@ -224,8 +227,8 @@
       </article>
       <article class="note-card note-lemma">
         <div class="card-meta">
-          <span class="item-type">lemma</span>
-<span>3.3</span>        </div>
+          <span class="item-type type-lemma">lemma</span>
+<span class="item-number">3.3</span>        </div>
         <h2><a href="../items/bolzano-weierstrass.html">Bolzano--Weierstrass Theorem</a></h2>
         <div class="body-content"><p>Every bounded sequence in $\mathbb{R}^n$ has a convergent subsequence.</p></div>
         <div class="tag-row">
@@ -237,8 +240,8 @@
       </article>
       <article class="note-card note-lemma">
         <div class="card-meta">
-          <span class="item-type">lemma</span>
-<span>3.4</span>        </div>
+          <span class="item-type type-lemma">lemma</span>
+<span class="item-number">3.4</span>        </div>
         <h2><a href="../items/closed-bounded-sequentially-compact.html">Closed and bounded subsets of Rn are sequentially compact</a></h2>
         <div class="body-content"><p>Every sequence in a closed and bounded subset of $\mathbb{R}^n$ has a subsequence converging to a point of the subset.</p></div>
         <div class="tag-row">
@@ -251,8 +254,8 @@
       </article>
       <article class="note-card note-exercise">
         <div class="card-meta">
-          <span class="item-type">exercise</span>
-<span>4.5</span>        </div>
+          <span class="item-type type-exercise">exercise</span>
+<span class="item-number">4.5</span>        </div>
         <h2><a href="../items/closed-bounded-not-compact-exercise.html">Closed and bounded need not be compact</a></h2>
         <div class="body-content"><p>Give a metric space in which some closed and bounded subset is not compact.</p></div>
         <div class="tag-row">
