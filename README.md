@@ -21,7 +21,7 @@ Mathematical lecture notes usually contain more structure than a PDF can expose:
 
 ## Live Demo
 
-Demo link placeholder: `https://<owner>.github.io/<repo>/`
+Live demo: https://ernestterjyan.github.io/math-notes-site/
 
 The live demo is generated from `examples/courses` by the `GitHub Pages Demo` workflow. On every push to `main`, the workflow installs the package, runs:
 
@@ -37,6 +37,8 @@ To enable this in a repository:
 2. Go to **Settings > Pages**.
 3. Set **Build and deployment > Source** to **GitHub Actions**.
 4. Push to `main` and wait for the `GitHub Pages Demo` workflow to finish.
+
+If the Pages workflow fails with “Get Pages site failed”, enable Pages manually in GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
 ## Installation
 
