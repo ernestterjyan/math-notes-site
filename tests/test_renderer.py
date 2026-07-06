@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from math_notes_site.extractor import extract_site_data
 from math_notes_site.graph import build_dependency_graph
 from math_notes_site.renderer import SiteRenderer, load_site_data
 
@@ -42,3 +43,29 @@ def test_graph_generation_includes_dependency_edges() -> None:
 
     assert "bolzano-weierstrass --> heine-borel" in graph
     assert "closed-set --> heine-borel" in graph
+
+
+def test_renderer_sidebar_includes_course_chapter_and_section_titles(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "Topology" in html
+    assert "Topological Spaces" in html
+    assert "Metric Preliminaries" in html
+    assert "Euclidean Compactness" in html
+
+
+def test_renderer_item_page_includes_breadcrumb(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    html = (tmp_path / "items" / "heine-borel.html").read_text(encoding="utf-8")
+    assert "breadcrumb" in html
+    assert "Topology" in html
+    assert "2. Compactness" in html
+    assert "2.2 Euclidean Compactness" in html
+    assert "Heine--Borel Theorem" in html
+    assert "Same Section" in html

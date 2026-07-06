@@ -74,9 +74,20 @@ a:hover {
   margin-bottom: 14px;
 }
 
-.section-block {
+.chapter-block {
   border-top: 1px solid var(--line);
   padding: 12px 0;
+}
+
+.chapter-link {
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.section-block {
+  padding: 6px 0 8px 10px;
 }
 
 .section-link {
@@ -86,6 +97,7 @@ a:hover {
   margin-bottom: 8px;
 }
 
+.chapter-link span,
 .section-link span,
 .section-block li span {
   color: var(--muted);
@@ -243,16 +255,28 @@ a:hover {
   margin: 8px 0 0;
 }
 
-.note-section {
-  margin-top: 28px;
+.chapter-section {
+  margin-top: 30px;
 }
 
-.note-section h2 {
-  font-size: 20px;
+.chapter-section h2 {
+  border-bottom: 1px solid var(--line);
+  font-size: 22px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+}
+
+.note-section {
+  margin-top: 24px;
+}
+
+.note-section h3 {
+  font-size: 18px;
   margin: 0 0 14px;
 }
 
-.note-section h2 span {
+.chapter-section h2 span,
+.note-section h3 span {
   color: var(--muted);
   margin-right: 8px;
 }
@@ -261,6 +285,25 @@ a:hover {
   display: grid;
   gap: 14px;
 }
+
+.breadcrumb {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 7px;
+  margin: 0 0 14px;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+
 
 .note-card,
 .item-page {
@@ -271,6 +314,7 @@ a:hover {
   padding: 18px;
 }
 
+.note-card h4,
 .note-card h3,
 .note-card h2 {
   font-family: var(--serif);

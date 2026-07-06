@@ -1,395 +1,444 @@
 {
   "courses": [
     {
-      "id": "default",
-      "title": "Notes",
-      "sections": [
+      "id": "topology",
+      "title": "Topology",
+      "chapters": [
         {
-          "id": "main",
-          "title": "Main",
-          "number": null,
-          "items": [
+          "id": "topological-spaces",
+          "title": "Topological Spaces",
+          "number": "1",
+          "sections": [
             {
-              "id": "metric-space",
-              "type": "definition",
-              "title": "Metric space",
+              "id": "metric-preliminaries",
+              "title": "Metric Preliminaries",
               "number": "1.1",
-              "tags": [
-                "topology",
-                "metric-spaces",
-                "foundations"
-              ],
-              "uses": [],
-              "body": "<p>A metric space is a pair $(X,d)$ where $d:X\\times X\\to \\mathbb{R}_{\\ge 0}$ is positive, symmetric, and satisfies the triangle inequality.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
+              "items": [
+                {
+                  "id": "metric-space",
+                  "type": "definition",
+                  "title": "Metric space",
+                  "number": "1.1",
+                  "tags": [
+                    "topology",
+                    "metric-spaces",
+                    "foundations"
+                  ],
+                  "uses": [],
+                  "body": "<p>A metric space is a pair $(X,d)$ where $d:X\\times X\\to \\mathbb{R}_{\\ge 0}$ is positive, symmetric, and satisfies the triangle inequality.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "open-ball",
+                  "type": "definition",
+                  "title": "Open ball",
+                  "number": "1.2",
+                  "tags": [
+                    "metric-spaces",
+                    "open-sets"
+                  ],
+                  "uses": [
+                    "metric-space"
+                  ],
+                  "body": "<p>For $x\\in X$ and $r&gt;0$, the open ball is $B_r(x)=\\{y\\in X:d(x,y)&lt;r\\}$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "closed-set",
+                  "type": "definition",
+                  "title": "Closed subset",
+                  "number": "1.3",
+                  "tags": [
+                    "closed-sets",
+                    "limits"
+                  ],
+                  "uses": [
+                    "metric-space"
+                  ],
+                  "body": "<p>A subset $F\\subseteq X$ is closed if it contains the limit of every convergent sequence with terms in $F$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "bounded-subset",
+                  "type": "definition",
+                  "title": "Bounded subset of Rn",
+                  "number": "1.4",
+                  "tags": [
+                    "boundedness",
+                    "Rn"
+                  ],
+                  "uses": [
+                    "metric-space",
+                    "open-ball"
+                  ],
+                  "body": "<p>A subset $A\\subseteq \\mathbb{R}^n$ is bounded if there is $R&gt;0$ such that $A\\subseteq B_R(0)$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                }
+              ]
             },
             {
-              "id": "open-ball",
-              "type": "definition",
-              "title": "Open ball",
+              "id": "hausdorff-spaces",
+              "title": "Hausdorff Spaces",
               "number": "1.2",
-              "tags": [
-                "metric-spaces",
-                "open-sets"
-              ],
-              "uses": [
-                "metric-space"
-              ],
-              "body": "<p>For $x\\in X$ and $r&gt;0$, the open ball is $B_r(x)=\\{y\\in X:d(x,y)&lt;r\\}$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
+              "items": [
+                {
+                  "id": "hausdorff-space",
+                  "type": "definition",
+                  "title": "Hausdorff space",
+                  "number": "1.5",
+                  "tags": [
+                    "hausdorff",
+                    "separation",
+                    "topology"
+                  ],
+                  "uses": [],
+                  "body": "<p>A topological space $X$ is Hausdorff if for every $x\\ne y$ there are disjoint open sets $U,V$ with $x\\in U$ and $y\\in V$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compactness",
+          "title": "Compactness",
+          "number": "2",
+          "sections": [
             {
-              "id": "closed-set",
-              "type": "definition",
-              "title": "Closed subset",
-              "number": "1.3",
-              "tags": [
-                "closed-sets",
-                "limits"
-              ],
-              "uses": [
-                "metric-space"
-              ],
-              "body": "<p>A subset $F\\subseteq X$ is closed if it contains the limit of every convergent sequence with terms in $F$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "bounded-subset",
-              "type": "definition",
-              "title": "Bounded subset of Rn",
-              "number": "1.4",
-              "tags": [
-                "boundedness",
-                "Rn"
-              ],
-              "uses": [
-                "metric-space",
-                "open-ball"
-              ],
-              "body": "<p>A subset $A\\subseteq \\mathbb{R}^n$ is bounded if there is $R&gt;0$ such that $A\\subseteq B_R(0)$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "hausdorff-space",
-              "type": "definition",
-              "title": "Hausdorff space",
-              "number": "1.5",
-              "tags": [
-                "hausdorff",
-                "separation",
-                "topology"
-              ],
-              "uses": [],
-              "body": "<p>A topological space $X$ is Hausdorff if for every $x\\ne y$ there are disjoint open sets $U,V$ with $x\\in U$ and $y\\in V$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "compact-space",
-              "type": "definition",
-              "title": "Compact space",
-              "number": "1.6",
-              "tags": [
-                "topology",
-                "compactness",
-                "open-covers"
-              ],
-              "uses": [],
-              "body": "<p>A topological space $X$ is compact if every open cover of $X$ has a finite subcover.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "closed-ball-notation",
-              "type": "notation",
-              "title": "Closed ball notation",
-              "number": "1.7",
-              "tags": [
-                "notation",
-                "metric-spaces"
-              ],
-              "uses": [
-                "metric-space"
-              ],
-              "body": "<p>We write $\\overline{B}_r(x)=\\{y\\in X:d(x,y)\\le r\\}$ for the closed ball of radius $r$ around $x$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "finite-spaces-compact",
-              "type": "example",
-              "title": "Finite spaces are compact",
+              "id": "compact-spaces",
+              "title": "Compact Spaces",
               "number": "2.1",
-              "tags": [
-                "examples",
-                "compactness"
-              ],
-              "uses": [
-                "compact-space"
-              ],
-              "body": "<p>Every finite topological space is compact: choose one open set from the cover for each point.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
+              "items": [
+                {
+                  "id": "compact-space",
+                  "type": "definition",
+                  "title": "Compact space",
+                  "number": "1.6",
+                  "tags": [
+                    "topology",
+                    "compactness",
+                    "open-covers"
+                  ],
+                  "uses": [],
+                  "body": "<p>A topological space $X$ is compact if every open cover of $X$ has a finite subcover.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "closed-ball-notation",
+                  "type": "notation",
+                  "title": "Closed ball notation",
+                  "number": "1.7",
+                  "tags": [
+                    "notation",
+                    "metric-spaces"
+                  ],
+                  "uses": [
+                    "metric-space"
+                  ],
+                  "body": "<p>We write $\\overline{B}_r(x)=\\{y\\in X:d(x,y)\\le r\\}$ for the closed ball of radius $r$ around $x$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "finite-spaces-compact",
+                  "type": "example",
+                  "title": "Finite spaces are compact",
+                  "number": "2.1",
+                  "tags": [
+                    "examples",
+                    "compactness"
+                  ],
+                  "uses": [
+                    "compact-space"
+                  ],
+                  "body": "<p>Every finite topological space is compact: choose one open set from the cover for each point.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "closed-interval-example",
+                  "type": "example",
+                  "title": "Closed intervals are closed",
+                  "number": "2.2",
+                  "tags": [
+                    "examples",
+                    "closed-sets",
+                    "Rn"
+                  ],
+                  "uses": [
+                    "closed-set"
+                  ],
+                  "body": "<p>The interval $[a,b]\\subset \\mathbb{R}$ is closed because limits preserve the inequalities $a\\le x\\le b$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "bounded-box-example",
+                  "type": "example",
+                  "title": "Boxes in Rn are bounded",
+                  "number": "2.3",
+                  "tags": [
+                    "examples",
+                    "boundedness",
+                    "Rn"
+                  ],
+                  "uses": [
+                    "bounded-subset"
+                  ],
+                  "body": "<p>The box $[a_1,b_1]\\times\\cdots\\times[a_n,b_n]$ is bounded in $\\mathbb{R}^n$.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "compact-hausdorff-closed",
+                  "type": "theorem",
+                  "title": "Compact subsets of Hausdorff spaces are closed",
+                  "number": "3.1",
+                  "tags": [
+                    "compactness",
+                    "hausdorff",
+                    "closed-sets"
+                  ],
+                  "uses": [
+                    "compact-space",
+                    "hausdorff-space",
+                    "closed-set"
+                  ],
+                  "body": "<p>If $K$ is compact and $X$ is Hausdorff, then $K$ is closed in $X$.</p>",
+                  "proof": "<p>Let $x\\notin K$. For each $y\\in K$, choose disjoint neighborhoods of $x$ and $y$. Compactness gives finitely many neighborhoods covering $K$, and the corresponding finite intersection around $x$ is open and disjoint from $K$.</p>",
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "closed-subsets",
+                  "type": "proposition",
+                  "title": "Closed subsets of compact spaces are compact",
+                  "number": "3.2",
+                  "tags": [
+                    "compactness",
+                    "closed-sets"
+                  ],
+                  "uses": [
+                    "compact-space",
+                    "closed-set"
+                  ],
+                  "body": "<p>If $X$ is compact and $F\\subseteq X$ is closed, then $F$ is compact.</p>",
+                  "proof": "<p>Given an open cover of $F$, add the open set $X\\setminus F$ to obtain an open cover of $X$. A finite subcover restricts to a finite cover of $F$.</p>",
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                }
+              ]
             },
             {
-              "id": "closed-interval-example",
-              "type": "example",
-              "title": "Closed intervals are closed",
+              "id": "euclidean-compactness",
+              "title": "Euclidean Compactness",
               "number": "2.2",
-              "tags": [
-                "examples",
-                "closed-sets",
-                "Rn"
-              ],
-              "uses": [
-                "closed-set"
-              ],
-              "body": "<p>The interval $[a,b]\\subset \\mathbb{R}$ is closed because limits preserve the inequalities $a\\le x\\le b$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
+              "items": [
+                {
+                  "id": "bolzano-weierstrass",
+                  "type": "lemma",
+                  "title": "Bolzano--Weierstrass Theorem",
+                  "number": "3.3",
+                  "tags": [
+                    "compactness",
+                    "sequences",
+                    "Rn",
+                    "boundedness"
+                  ],
+                  "uses": [
+                    "bounded-subset"
+                  ],
+                  "body": "<p>Every bounded sequence in $\\mathbb{R}^n$ has a convergent subsequence.</p>",
+                  "proof": "<p>Place the sequence in a bounded box, repeatedly bisect the box, and choose a sub-box containing infinitely many terms. The nested boxes have diameters tending to zero, so the chosen subsequence is Cauchy and converges in $\\mathbb{R}^n$.</p>",
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "closed-bounded-sequentially-compact",
+                  "type": "lemma",
+                  "title": "Closed and bounded subsets of Rn are sequentially compact",
+                  "number": "3.4",
+                  "tags": [
+                    "compactness",
+                    "sequences",
+                    "Rn",
+                    "closed-sets",
+                    "boundedness"
+                  ],
+                  "uses": [
+                    "bolzano-weierstrass",
+                    "closed-set",
+                    "bounded-subset"
+                  ],
+                  "body": "<p>Every sequence in a closed and bounded subset of $\\mathbb{R}^n$ has a subsequence converging to a point of the subset.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "heine-borel",
+                  "type": "theorem",
+                  "title": "Heine--Borel Theorem",
+                  "number": "3.5",
+                  "tags": [
+                    "compactness",
+                    "Rn",
+                    "closed",
+                    "bounded"
+                  ],
+                  "uses": [
+                    "bolzano-weierstrass",
+                    "closed-subsets",
+                    "closed-bounded-sequentially-compact"
+                  ],
+                  "body": "<p>A subset $K \\subset \\mathbb{R}^n$ is compact if and only if it is closed and bounded.</p>",
+                  "proof": "<p>Compact subsets of $\\mathbb{R}^n$ are closed and bounded. Conversely, closed and bounded subsets are sequentially compact by Bolzano--Weierstrass, and in $\\mathbb{R}^n$ sequential compactness implies compactness.</p>",
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "extreme-value-theorem",
+                  "type": "corollary",
+                  "title": "Extreme value theorem",
+                  "number": "3.6",
+                  "tags": [
+                    "compactness",
+                    "continuous-maps",
+                    "Rn"
+                  ],
+                  "uses": [
+                    "heine-borel"
+                  ],
+                  "body": "<p>A continuous function $f:K\\to \\mathbb{R}$ on a compact subset $K\\subseteq \\mathbb{R}^n$ attains a maximum and a minimum.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exercises",
+          "title": "Exercises",
+          "number": "3",
+          "sections": [
             {
-              "id": "bounded-box-example",
-              "type": "example",
-              "title": "Boxes in Rn are bounded",
-              "number": "2.3",
-              "tags": [
-                "examples",
-                "boundedness",
-                "Rn"
-              ],
-              "uses": [
-                "bounded-subset"
-              ],
-              "body": "<p>The box $[a_1,b_1]\\times\\cdots\\times[a_n,b_n]$ is bounded in $\\mathbb{R}^n$.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "compact-hausdorff-closed",
-              "type": "theorem",
-              "title": "Compact subsets of Hausdorff spaces are closed",
+              "id": "compactness-exercises",
+              "title": "Compactness Exercises",
               "number": "3.1",
-              "tags": [
-                "compactness",
-                "hausdorff",
-                "closed-sets"
-              ],
-              "uses": [
-                "compact-space",
-                "hausdorff-space",
-                "closed-set"
-              ],
-              "body": "<p>If $K$ is compact and $X$ is Hausdorff, then $K$ is closed in $X$.</p>",
-              "proof": "<p>Let $x\\notin K$. For each $y\\in K$, choose disjoint neighborhoods of $x$ and $y$. Compactness gives finitely many neighborhoods covering $K$, and the corresponding finite intersection around $x$ is open and disjoint from $K$.</p>",
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "closed-subsets",
-              "type": "proposition",
-              "title": "Closed subsets of compact spaces are compact",
-              "number": "3.2",
-              "tags": [
-                "compactness",
-                "closed-sets"
-              ],
-              "uses": [
-                "compact-space",
-                "closed-set"
-              ],
-              "body": "<p>If $X$ is compact and $F\\subseteq X$ is closed, then $F$ is compact.</p>",
-              "proof": "<p>Given an open cover of $F$, add the open set $X\\setminus F$ to obtain an open cover of $X$. A finite subcover restricts to a finite cover of $F$.</p>",
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "bolzano-weierstrass",
-              "type": "lemma",
-              "title": "Bolzano--Weierstrass Theorem",
-              "number": "3.3",
-              "tags": [
-                "compactness",
-                "sequences",
-                "Rn",
-                "boundedness"
-              ],
-              "uses": [
-                "bounded-subset"
-              ],
-              "body": "<p>Every bounded sequence in $\\mathbb{R}^n$ has a convergent subsequence.</p>",
-              "proof": "<p>Place the sequence in a bounded box, repeatedly bisect the box, and choose a sub-box containing infinitely many terms. The nested boxes have diameters tending to zero, so the chosen subsequence is Cauchy and converges in $\\mathbb{R}^n$.</p>",
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "closed-bounded-sequentially-compact",
-              "type": "lemma",
-              "title": "Closed and bounded subsets of Rn are sequentially compact",
-              "number": "3.4",
-              "tags": [
-                "compactness",
-                "sequences",
-                "Rn",
-                "closed-sets",
-                "boundedness"
-              ],
-              "uses": [
-                "bolzano-weierstrass",
-                "closed-set",
-                "bounded-subset"
-              ],
-              "body": "<p>Every sequence in a closed and bounded subset of $\\mathbb{R}^n$ has a subsequence converging to a point of the subset.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "heine-borel",
-              "type": "theorem",
-              "title": "Heine--Borel Theorem",
-              "number": "3.5",
-              "tags": [
-                "compactness",
-                "Rn",
-                "closed",
-                "bounded"
-              ],
-              "uses": [
-                "bolzano-weierstrass",
-                "closed-subsets",
-                "closed-bounded-sequentially-compact"
-              ],
-              "body": "<p>A subset $K \\subset \\mathbb{R}^n$ is compact if and only if it is closed and bounded.</p>",
-              "proof": "<p>Compact subsets of $\\mathbb{R}^n$ are closed and bounded. Conversely, closed and bounded subsets are sequentially compact by Bolzano--Weierstrass, and in $\\mathbb{R}^n$ sequential compactness implies compactness.</p>",
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "extreme-value-theorem",
-              "type": "corollary",
-              "title": "Extreme value theorem",
-              "number": "3.6",
-              "tags": [
-                "compactness",
-                "continuous-maps",
-                "Rn"
-              ],
-              "uses": [
-                "heine-borel"
-              ],
-              "body": "<p>A continuous function $f:K\\to \\mathbb{R}$ on a compact subset $K\\subseteq \\mathbb{R}^n$ attains a maximum and a minimum.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "closed-complement-exercise",
-              "type": "exercise",
-              "title": "Closed complements",
-              "number": "4.1",
-              "tags": [
-                "exercises",
-                "closed-sets",
-                "open-sets"
-              ],
-              "uses": [
-                "closed-set",
-                "open-ball"
-              ],
-              "body": "<p>Show that a subset of a metric space is closed if and only if its complement is open.</p>",
-              "proof": null,
-              "solution": "<p>Use the sequential definition of closedness in one direction, and in the other direction show that a point outside a closed set has a ball disjoint from it.</p>",
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "finite-union-compact-exercise",
-              "type": "exercise",
-              "title": "Finite unions of compact sets",
-              "number": "4.2",
-              "tags": [
-                "exercises",
-                "compactness"
-              ],
-              "uses": [
-                "compact-space"
-              ],
-              "body": "<p>Prove that a finite union of compact subsets is compact.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "hausdorff-limits-exercise",
-              "type": "exercise",
-              "title": "Uniqueness of limits",
-              "number": "4.3",
-              "tags": [
-                "exercises",
-                "hausdorff",
-                "limits"
-              ],
-              "uses": [
-                "hausdorff-space"
-              ],
-              "body": "<p>Show that a sequence in a Hausdorff space has at most one limit.</p>",
-              "proof": null,
-              "solution": "<p>If a sequence converged to two different points, choose disjoint neighborhoods of those points. Eventually the sequence would have to lie in both neighborhoods, a contradiction.</p>",
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "rectangle-compact-exercise",
-              "type": "exercise",
-              "title": "Compact rectangles",
-              "number": "4.4",
-              "tags": [
-                "exercises",
-                "compactness",
-                "Rn"
-              ],
-              "uses": [
-                "heine-borel",
-                "bounded-box-example",
-                "closed-interval-example"
-              ],
-              "body": "<p>Use Heine--Borel to show that every closed rectangle in $\\mathbb{R}^n$ is compact.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
-            },
-            {
-              "id": "closed-bounded-not-compact-exercise",
-              "type": "exercise",
-              "title": "Closed and bounded need not be compact",
-              "number": "4.5",
-              "tags": [
-                "exercises",
-                "compactness",
-                "metric-spaces",
-                "boundedness"
-              ],
-              "uses": [
-                "heine-borel",
-                "metric-space"
-              ],
-              "body": "<p>Give a metric space in which some closed and bounded subset is not compact.</p>",
-              "proof": null,
-              "solution": null,
-              "source_file": "examples/topology/notes.tex"
+              "items": [
+                {
+                  "id": "closed-complement-exercise",
+                  "type": "exercise",
+                  "title": "Closed complements",
+                  "number": "4.1",
+                  "tags": [
+                    "exercises",
+                    "closed-sets",
+                    "open-sets"
+                  ],
+                  "uses": [
+                    "closed-set",
+                    "open-ball"
+                  ],
+                  "body": "<p>Show that a subset of a metric space is closed if and only if its complement is open.</p>",
+                  "proof": null,
+                  "solution": "<p>Use the sequential definition of closedness in one direction, and in the other direction show that a point outside a closed set has a ball disjoint from it.</p>",
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "finite-union-compact-exercise",
+                  "type": "exercise",
+                  "title": "Finite unions of compact sets",
+                  "number": "4.2",
+                  "tags": [
+                    "exercises",
+                    "compactness"
+                  ],
+                  "uses": [
+                    "compact-space"
+                  ],
+                  "body": "<p>Prove that a finite union of compact subsets is compact.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "hausdorff-limits-exercise",
+                  "type": "exercise",
+                  "title": "Uniqueness of limits",
+                  "number": "4.3",
+                  "tags": [
+                    "exercises",
+                    "hausdorff",
+                    "limits"
+                  ],
+                  "uses": [
+                    "hausdorff-space"
+                  ],
+                  "body": "<p>Show that a sequence in a Hausdorff space has at most one limit.</p>",
+                  "proof": null,
+                  "solution": "<p>If a sequence converged to two different points, choose disjoint neighborhoods of those points. Eventually the sequence would have to lie in both neighborhoods, a contradiction.</p>",
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "rectangle-compact-exercise",
+                  "type": "exercise",
+                  "title": "Compact rectangles",
+                  "number": "4.4",
+                  "tags": [
+                    "exercises",
+                    "compactness",
+                    "Rn"
+                  ],
+                  "uses": [
+                    "heine-borel",
+                    "bounded-box-example",
+                    "closed-interval-example"
+                  ],
+                  "body": "<p>Use Heine--Borel to show that every closed rectangle in $\\mathbb{R}^n$ is compact.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                },
+                {
+                  "id": "closed-bounded-not-compact-exercise",
+                  "type": "exercise",
+                  "title": "Closed and bounded need not be compact",
+                  "number": "4.5",
+                  "tags": [
+                    "exercises",
+                    "compactness",
+                    "metric-spaces",
+                    "boundedness"
+                  ],
+                  "uses": [
+                    "heine-borel",
+                    "metric-space"
+                  ],
+                  "body": "<p>Give a metric space in which some closed and bounded subset is not compact.</p>",
+                  "proof": null,
+                  "solution": null,
+                  "source_file": "examples/topology/notes.tex"
+                }
+              ]
             }
           ]
         }

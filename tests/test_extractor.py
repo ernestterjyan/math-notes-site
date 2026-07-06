@@ -3,7 +3,7 @@ from pathlib import Path
 from typer.testing import CliRunner
 
 from math_notes_site.cli import app
-from math_notes_site.extractor import extract_items, extract_site_data, parse_metadata
+from math_notes_site.extractor import extract_items, extract_site_data, extract_structured_site_data, parse_metadata
 from math_notes_site.graph import build_dependency_graph
 
 
@@ -80,11 +80,98 @@ def test_attaches_solution_to_previous_exercise() -> None:
     assert "open balls" in items[0].solution
 
 
+def test_parses_course_command() -> None:
+    site_data = extract_structured_site_data(
+        r"""
+        \mnCourse{id=topology,title={Topology}}
+        \begin{mnDefinition}[id=x,title={X}]
+        Body.
+        \end{mnDefinition}
+        """
+    )
+
+    assert site_data.courses[0].id == "topology"
+    assert site_data.courses[0].title == "Topology"
+
+
+def test_parses_chapter_command() -> None:
+    site_data = extract_structured_site_data(
+        r"""
+        \mnCourse{id=topology,title={Topology}}
+        \mnChapter{id=compactness,number=4,title={Compactness}}
+        \begin{mnDefinition}[id=x,title={X}]
+        Body.
+        \end{mnDefinition}
+        """
+    )
+
+    chapter = site_data.courses[0].chapters[0]
+    assert chapter.id == "compactness"
+    assert chapter.number == "4"
+    assert chapter.title == "Compactness"
+
+
+def test_parses_section_command() -> None:
+    site_data = extract_structured_site_data(
+        r"""
+        \mnChapter{id=compactness,number=4,title={Compactness}}
+        \mnSection{id=heine-borel-section,number=4.1,title={Heine--Borel Theorem}}
+        \begin{mnTheorem}[id=heine-borel,title={Heine--Borel Theorem}]
+        Body.
+        \end{mnTheorem}
+        """
+    )
+
+    section = site_data.courses[0].chapters[0].sections[0]
+    assert section.id == "heine-borel-section"
+    assert section.number == "4.1"
+    assert section.title == "Heine--Borel Theorem"
+
+
+def test_assigns_items_to_current_section() -> None:
+    site_data = extract_structured_site_data(
+        r"""
+        \mnCourse{id=topology,title={Topology}}
+        \mnChapter{id=compactness,number=4,title={Compactness}}
+        \mnSection{id=compact-spaces,number=4.1,title={Compact Spaces}}
+        \begin{mnDefinition}[id=compact-space,title={Compact space}]
+        Body.
+        \end{mnDefinition}
+        \mnSection{id=heine-borel-section,number=4.2,title={Heine--Borel}}
+        \begin{mnTheorem}[id=heine-borel,title={Heine--Borel}]
+        Body.
+        \end{mnTheorem}
+        """
+    )
+
+    sections = site_data.courses[0].chapters[0].sections
+    assert [item.id for item in sections[0].items] == ["compact-space"]
+    assert [item.id for item in sections[1].items] == ["heine-borel"]
+
+
+def test_fallback_structure_when_no_commands_are_provided() -> None:
+    site_data = extract_structured_site_data(
+        r"""
+        \begin{mnDefinition}[id=compact-space,title={Compact space}]
+        Body.
+        \end{mnDefinition}
+        """
+    )
+
+    course = site_data.courses[0]
+    assert course.id == "default"
+    assert course.title == "Notes"
+    assert course.chapters[0].title == "Main"
+    assert course.chapters[0].sections[0].title == "Main"
+    assert course.chapters[0].sections[0].items[0].id == "compact-space"
+
+
 def test_builds_site_data_from_tex_file() -> None:
     site_data = extract_site_data(Path("examples/topology/notes.tex"))
 
-    assert site_data.courses[0].id == "default"
-    assert site_data.courses[0].sections[0].id == "main"
+    assert site_data.courses[0].id == "topology"
+    assert site_data.courses[0].title == "Topology"
+    assert any(chapter.id == "compactness" for chapter in site_data.courses[0].chapters)
     assert any(item.id == "heine-borel" for item in site_data.all_items())
     assert any(item.type == "notation" for item in site_data.all_items())
 

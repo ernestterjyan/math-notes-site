@@ -22,20 +22,27 @@
           {% for course in site.courses %}
             <section class="course-block">
               <h2>{{ course.title }}</h2>
-              {% for section in course.sections %}
-                <div class="section-block">
-                  <a class="section-link" href="{{ nav_prefix | default('') }}index.html#{{ section.id }}">
-                    {% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}
+              {% for chapter in course.chapters %}
+                <div class="chapter-block">
+                  <a class="chapter-link" href="{{ nav_prefix | default('') }}index.html#{{ chapter.id }}">
+                    {% if chapter.number %}<span>{{ chapter.number }}</span>{% endif %}{{ chapter.title }}
                   </a>
-                  <ol>
-                    {% for nav_item in section.items %}
-                      <li>
-                        <a href="{{ nav_prefix | default('') }}{{ nav_item.id | item_url }}">
-                          {% if nav_item.number %}<span>{{ nav_item.number }}</span>{% endif %}{{ nav_item.title }}
-                        </a>
-                      </li>
-                    {% endfor %}
-                  </ol>
+                  {% for section in chapter.sections %}
+                    <div class="section-block">
+                      <a class="section-link" href="{{ nav_prefix | default('') }}index.html#{{ section.id }}">
+                        {% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}
+                      </a>
+                      <ol>
+                        {% for nav_item in section.items %}
+                          <li>
+                            <a href="{{ nav_prefix | default('') }}{{ nav_item.id | item_url }}">
+                              {% if nav_item.number %}<span>{{ nav_item.number }}</span>{% endif %}{{ nav_item.title }}
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ol>
+                    </div>
+                  {% endfor %}
                 </div>
               {% endfor %}
             </section>

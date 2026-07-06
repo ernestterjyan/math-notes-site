@@ -6,41 +6,46 @@
   {% for course in site.courses %}
     <div class="page-title">
       <h1>{{ course.title }}</h1>
-      <p>{{ items | length }} notes across {{ course.sections | length }} sections.</p>
+      <p>{{ items | length }} notes across {{ course.chapters | length }} chapters.</p>
     </div>
 
-    {% for section in course.sections %}
-      <section id="{{ section.id }}" class="note-section">
-        <h2>{% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}</h2>
-        <div class="item-list">
-          {% for item in section.items %}
-            <article class="note-card note-{{ item.type }}">
-              <div class="card-meta">
-                <span class="item-type">{{ item.type }}</span>
-                {% if item.number %}<span>{{ item.number }}</span>{% endif %}
-              </div>
-              <h3><a href="{{ item.id | item_url }}">{{ item.title }}</a></h3>
-              <div class="body-content">{{ item.body | safe }}</div>
-              {% if item.proof %}
-                <details class="proof-toggle">
-                  <summary>Proof</summary>
-                  <div>{{ item.proof | safe }}</div>
-                </details>
-              {% endif %}
-              {% if item.solution %}
-                <details class="solution-toggle">
-                  <summary>Solution</summary>
-                  <div>{{ item.solution | safe }}</div>
-                </details>
-              {% endif %}
-              <div class="tag-row">
-                {% for tag in item.tags %}
-                  <a class="tag" href="{{ tag | tag_url }}">{{ tag }}</a>
-                {% endfor %}
-              </div>
-            </article>
-          {% endfor %}
-        </div>
+    {% for chapter in course.chapters %}
+      <section id="{{ chapter.id }}" class="chapter-section">
+        <h2>{% if chapter.number %}<span>{{ chapter.number }}</span>{% endif %}{{ chapter.title }}</h2>
+        {% for section in chapter.sections %}
+          <section id="{{ section.id }}" class="note-section">
+            <h3>{% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}</h3>
+            <div class="item-list">
+              {% for item in section.items %}
+                <article class="note-card note-{{ item.type }}">
+                  <div class="card-meta">
+                    <span class="item-type">{{ item.type }}</span>
+                    {% if item.number %}<span>{{ item.number }}</span>{% endif %}
+                  </div>
+                  <h4><a href="{{ item.id | item_url }}">{{ item.title }}</a></h4>
+                  <div class="body-content">{{ item.body | safe }}</div>
+                  {% if item.proof %}
+                    <details class="proof-toggle">
+                      <summary>Proof</summary>
+                      <div>{{ item.proof | safe }}</div>
+                    </details>
+                  {% endif %}
+                  {% if item.solution %}
+                    <details class="solution-toggle">
+                      <summary>Solution</summary>
+                      <div>{{ item.solution | safe }}</div>
+                    </details>
+                  {% endif %}
+                  <div class="tag-row">
+                    {% for tag in item.tags %}
+                      <a class="tag" href="{{ tag | tag_url }}">{{ tag }}</a>
+                    {% endfor %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
       </section>
     {% endfor %}
   {% endfor %}

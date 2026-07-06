@@ -6,6 +6,16 @@
 {% block title %}{{ item.title }}{% endblock %}
 
 {% block content %}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">{{ location.course.title }}</a>
+    <span>&gt;</span>
+    <a href="../index.html#{{ location.chapter.id }}">{% if location.chapter.number %}{{ location.chapter.number }}. {% endif %}{{ location.chapter.title }}</a>
+    <span>&gt;</span>
+    <a href="../index.html#{{ location.section.id }}">{% if location.section.number %}{{ location.section.number }} {% endif %}{{ location.section.title }}</a>
+    <span>&gt;</span>
+    <span>{{ item.title }}</span>
+  </nav>
+
   <article class="item-page note-{{ item.type }}">
     <div class="card-meta">
       <span class="item-type">{{ item.type }}</span>
@@ -40,6 +50,16 @@
           <p>No tags.</p>
         {% endfor %}
       </div>
+    </section>
+    <section>
+      <h2>Same Section</h2>
+      <ul class="meta-list">
+        {% for section_item in section_items %}
+          <li><a href="{{ section_item.id }}.html">{{ section_item.title }}</a></li>
+        {% else %}
+          <li>No neighboring items.</li>
+        {% endfor %}
+      </ul>
     </section>
     <section>
       <h2>Uses</h2>

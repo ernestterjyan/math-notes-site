@@ -56,6 +56,7 @@ class SiteRenderer:
 
         items = site_data.all_items()
         items_by_id = {item.id: item for item in items}
+        item_locations = self._item_locations(site_data)
         tags = self._tags_for(items)
         base_context = self._base_context(site_data, items_by_id, tags)
 
@@ -64,10 +65,19 @@ class SiteRenderer:
         for item in items:
             dependencies = [items_by_id[item_id] for item_id in item.uses if item_id in items_by_id]
             used_by = [candidate for candidate in items if item.id in candidate.uses]
+            location = item_locations[item.id]
+            section_items = [candidate for candidate in location["section"].items if candidate.id != item.id]
             self._render_template(
                 "item.html",
                 output_dir / "items" / f"{item.id}.html",
-                base_context | {"item": item, "dependencies": dependencies, "used_by": used_by},
+                base_context
+                | {
+                    "item": item,
+                    "dependencies": dependencies,
+                    "used_by": used_by,
+                    "location": location,
+                    "section_items": section_items,
+                },
             )
 
         self._render_template("tags.html", output_dir / "tags" / "index.html", base_context | {"tags": tags})
@@ -128,6 +138,20 @@ class SiteRenderer:
             "items_by_id": items_by_id,
             "tag_counts": {tag: len(items) for tag, items in tags.items()},
         }
+
+
+    def _item_locations(self, site_data: SiteData) -> dict[str, dict[str, Any]]:
+        locations: dict[str, dict[str, Any]] = {}
+        for course in site_data.courses:
+            for chapter in course.chapters:
+                for section in chapter.sections:
+                    for item in section.items:
+                        locations[item.id] = {
+                            "course": course,
+                            "chapter": chapter,
+                            "section": section,
+                        }
+        return locations
 
     def _tags_for(self, items: list[NoteItem]) -> dict[str, list[NoteItem]]:
         tags: dict[str, list[NoteItem]] = defaultdict(list)

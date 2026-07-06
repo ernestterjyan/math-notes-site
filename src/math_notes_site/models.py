@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from typing import Any
+
+from pydantic import BaseModel, Field, model_validator
 
 
 class NoteItem(BaseModel):
@@ -20,13 +22,35 @@ class Section(BaseModel):
     id: str
     title: str
     number: str | None = None
-    items: list[NoteItem]
+    items: list[NoteItem] = Field(default_factory=list)
+
+
+class Chapter(BaseModel):
+    id: str
+    title: str
+    number: str | None = None
+    sections: list[Section] = Field(default_factory=list)
 
 
 class Course(BaseModel):
     id: str
     title: str
-    sections: list[Section]
+    chapters: list[Chapter]
+
+    @model_validator(mode="before")
+    @classmethod
+    def convert_legacy_sections(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "chapters" not in data and "sections" in data:
+            data = dict(data)
+            data["chapters"] = [
+                {
+                    "id": "main",
+                    "title": "Main",
+                    "number": None,
+                    "sections": data.pop("sections"),
+                }
+            ]
+        return data
 
 
 class SiteData(BaseModel):
@@ -36,6 +60,7 @@ class SiteData(BaseModel):
         return [
             item
             for course in self.courses
-            for section in course.sections
+            for chapter in course.chapters
+            for section in chapter.sections
             for item in section.items
         ]

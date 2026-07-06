@@ -1,3 +1,9 @@
+\mnCourse{id=topology,title={Topology}}
+
+\mnChapter{id=topological-spaces,number=1,title={Topological Spaces}}
+
+\mnSection{id=metric-preliminaries,number=1.1,title={Metric Preliminaries}}
+
 \begin{mnDefinition}[
 id=metric-space,
 title={Metric space},
@@ -37,6 +43,8 @@ uses={metric-space,open-ball}
 A subset $A\subseteq \mathbb{R}^n$ is bounded if there is $R>0$ such that $A\subseteq B_R(0)$.
 \end{mnDefinition}
 
+\mnSection{id=hausdorff-spaces,number=1.2,title={Hausdorff Spaces}}
+
 \begin{mnDefinition}[
 id=hausdorff-space,
 title={Hausdorff space},
@@ -45,6 +53,10 @@ tags={hausdorff,separation,topology}
 ]
 A topological space $X$ is Hausdorff if for every $x\ne y$ there are disjoint open sets $U,V$ with $x\in U$ and $y\in V$.
 \end{mnDefinition}
+
+\mnChapter{id=compactness,number=2,title={Compactness}}
+
+\mnSection{id=compact-spaces,number=2.1,title={Compact Spaces}}
 
 \begin{mnDefinition}[
 id=compact-space,
@@ -123,6 +135,8 @@ If $X$ is compact and $F\subseteq X$ is closed, then $F$ is compact.
 Given an open cover of $F$, add the open set $X\setminus F$ to obtain an open cover of $X$. A finite subcover restricts to a finite cover of $F$.
 \end{mnProof}
 
+\mnSection{id=euclidean-compactness,number=2.2,title={Euclidean Compactness}}
+
 \begin{mnLemma}[
 id=bolzano-weierstrass,
 title={Bolzano--Weierstrass Theorem},
@@ -170,6 +184,10 @@ uses={heine-borel}
 ]
 A continuous function $f:K\to \mathbb{R}$ on a compact subset $K\subseteq \mathbb{R}^n$ attains a maximum and a minimum.
 \end{mnCorollary}
+
+\mnChapter{id=exercises,number=3,title={Exercises}}
+
+\mnSection{id=compactness-exercises,number=3.1,title={Compactness Exercises}}
 
 \begin{mnExercise}[
 id=closed-complement-exercise,

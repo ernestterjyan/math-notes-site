@@ -63,3 +63,5 @@ pytest
 ```
 
 The LaTeX extractor is intentionally narrow. It only supports the `mnDefinition`, `mnTheorem`, `mnLemma`, `mnProposition`, `mnCorollary`, `mnProof`, `mnExample`, `mnExercise`, `mnSolution`, and `mnNotation` environments.
+
+For document structure, `.tex` files may use `\mnCourse{...}`, `\mnChapter{...}`, and `\mnSection{...}` with `id`, `title`, and optional `number` metadata. Items are assigned to the current section until another section command appears.
