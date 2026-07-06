@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from .diagnostics import Diagnostic, ExtractionResult, line_for_offset, validate_site_data
 from .models import Chapter, Course, NoteItem, Section, SiteData
 
 SUPPORTED_ENVIRONMENTS = {
@@ -20,12 +21,9 @@ SUPPORTED_ENVIRONMENTS = {
 THEOREM_LIKE_TYPES = {"theorem", "lemma", "proposition", "corollary"}
 ATTACHMENT_ENVIRONMENTS = {"mnProof", "mnSolution"}
 STRUCTURE_COMMANDS = {"mnCourse", "mnChapter", "mnSection"}
-ENVIRONMENT_NAMES = "|".join(
-    re.escape(name) for name in [*SUPPORTED_ENVIRONMENTS, *ATTACHMENT_ENVIRONMENTS]
-)
-TOKEN_RE = re.compile(
-    rf"\\begin\{{(?P<env>{ENVIRONMENT_NAMES})\}}|\\(?P<command>{'|'.join(STRUCTURE_COMMANDS)})\{{"
-)
+SUPPORTED_BEGIN_ENVIRONMENTS = set(SUPPORTED_ENVIRONMENTS) | ATTACHMENT_ENVIRONMENTS
+ENVIRONMENT_NAMES = "|".join(re.escape(name) for name in SUPPORTED_BEGIN_ENVIRONMENTS)
+TOKEN_RE = re.compile(r"\\begin\{(?P<begin_env>mn[A-Za-z]+)\}|\\(?P<command>mnCourse|mnChapter|mnSection)\{")
 ENVIRONMENT_RE = re.compile(
     rf"""
     \\begin\{{(?P<env>{ENVIRONMENT_NAMES})\}}
@@ -36,6 +34,10 @@ ENVIRONMENT_RE = re.compile(
     """,
     re.DOTALL | re.VERBOSE,
 )
+
+
+class MetadataParseError(ValueError):
+    pass
 
 
 def parse_metadata(raw_metadata: str | None) -> dict[str, str | list[str]]:
@@ -53,14 +55,14 @@ def parse_metadata(raw_metadata: str | None) -> dict[str, str | list[str]]:
 
         key_match = re.match(r"[A-Za-z_][A-Za-z0-9_-]*", raw_metadata[index:])
         if not key_match:
-            index += 1
-            continue
+            snippet = raw_metadata[index : index + 24].strip()
+            raise MetadataParseError(f"Invalid metadata near `{snippet}`.")
 
         key = key_match.group(0)
         index += len(key)
         index = _skip_spaces(raw_metadata, index)
         if index >= length or raw_metadata[index] != "=":
-            continue
+            raise MetadataParseError(f"Expected `=` after metadata key `{key}`.")
 
         index += 1
         index = _skip_spaces(raw_metadata, index)
@@ -75,11 +77,19 @@ def parse_metadata(raw_metadata: str | None) -> dict[str, str | list[str]]:
 
 
 def extract_site_data(path: Path) -> SiteData:
+    return extract_site(path).site_data
+
+
+def extract_site(path: Path) -> ExtractionResult:
     source = path.read_text(encoding="utf-8")
-    return extract_structured_site_data(source, source_file=str(path))
+    return extract_structured_site(source, source_file=str(path))
 
 
 def extract_structured_site_data(source: str, source_file: str | None = None) -> SiteData:
+    return extract_structured_site(source, source_file=source_file).site_data
+
+
+def extract_structured_site(source: str, source_file: str | None = None) -> ExtractionResult:
     courses: list[Course] = []
     current_course: Course | None = None
     current_chapter: Chapter | None = None
@@ -115,10 +125,24 @@ def extract_structured_site_data(source: str, source_file: str | None = None) ->
         if token is None:
             break
 
+        line = line_for_offset(source, token.start())
         if token.group("command"):
             command = token.group("command")
-            raw_metadata, index = read_balanced_group(source, token.end() - 1)
-            metadata = parse_metadata(raw_metadata)
+            try:
+                raw_metadata, index = read_balanced_group(source, token.end() - 1)
+                metadata = parse_metadata(raw_metadata)
+            except ValueError as exc:
+                state.diagnostics.append(
+                    Diagnostic(
+                        level="error",
+                        code="MNS010",
+                        message=f"Invalid metadata for `{command}`: {exc}",
+                        source_file=source_file,
+                        line=line,
+                    )
+                )
+                index = token.end()
+                continue
 
             if command == "mnCourse":
                 current_course = Course(
@@ -150,18 +174,42 @@ def extract_structured_site_data(source: str, source_file: str | None = None) ->
                 chapter.sections.append(current_section)
             continue
 
+        env_name = token.group("begin_env")
+        if env_name not in SUPPORTED_BEGIN_ENVIRONMENTS:
+            state.diagnostics.append(
+                Diagnostic(
+                    level="warning",
+                    code="MNS009",
+                    message=f"Unsupported environment `{env_name}` skipped.",
+                    source_file=source_file,
+                    line=line,
+                )
+            )
+            end_match = re.search(rf"\\end\{{{re.escape(env_name)}\}}", source[token.end() :])
+            index = token.end() + end_match.end() if end_match else token.end()
+            continue
+
         env_match = ENVIRONMENT_RE.match(source, token.start())
         if env_match is None:
+            state.diagnostics.append(
+                Diagnostic(
+                    level="error",
+                    code="MNS010",
+                    message=f"Could not parse environment `{env_name}`; check metadata brackets and the matching end tag.",
+                    source_file=source_file,
+                    line=line,
+                )
+            )
             index = token.end()
             continue
 
-        item = process_environment(env_match, state)
+        item = process_environment(env_match, state, line=line)
         if item is not None:
             ensure_section().items.append(item)
         index = env_match.end()
 
     if not courses:
-        return SiteData(
+        site_data = SiteData(
             courses=[
                 Course(
                     id="default",
@@ -170,15 +218,19 @@ def extract_structured_site_data(source: str, source_file: str | None = None) ->
                 )
             ]
         )
+    else:
+        site_data = SiteData(courses=courses)
 
-    return SiteData(courses=courses)
+    diagnostics = [*state.diagnostics, *validate_site_data(site_data, source_file=source_file)]
+    return ExtractionResult(site_data=site_data, diagnostics=diagnostics)
 
 
 def extract_items(source: str, source_file: str | None = None) -> list[NoteItem]:
     state = ExtractionState(source_file=source_file)
     items: list[NoteItem] = []
     for match in ENVIRONMENT_RE.finditer(source):
-        item = process_environment(match, state)
+        line = line_for_offset(source, match.start())
+        item = process_environment(match, state, line=line)
         if item is not None:
             items.append(item)
     return items
@@ -191,28 +243,90 @@ class ExtractionState:
         self.last_exercise: NoteItem | None = None
         self.fallback_counts: defaultdict[str, int] = defaultdict(int)
         self.used_ids: set[str] = set()
+        self.diagnostics: list[Diagnostic] = []
 
 
-def process_environment(match: re.Match[str], state: ExtractionState) -> NoteItem | None:
+def process_environment(match: re.Match[str], state: ExtractionState, line: int | None = None) -> NoteItem | None:
     env = match.group("env")
     body = latex_to_html(match.group("body"))
 
     if env == "mnProof":
         if state.last_theorem_like is not None:
             state.last_theorem_like.proof = body
+        else:
+            state.diagnostics.append(
+                Diagnostic(
+                    level="warning",
+                    code="MNS005",
+                    message="Proof block has no preceding theorem, lemma, proposition, or corollary.",
+                    source_file=state.source_file,
+                    line=line,
+                )
+            )
         return None
 
     if env == "mnSolution":
         if state.last_exercise is not None:
             state.last_exercise.solution = body
+        else:
+            state.diagnostics.append(
+                Diagnostic(
+                    level="warning",
+                    code="MNS006",
+                    message="Solution block has no preceding exercise.",
+                    source_file=state.source_file,
+                    line=line,
+                )
+            )
         return None
 
     item_type = SUPPORTED_ENVIRONMENTS[env]
-    metadata = parse_metadata(match.group("metadata"))
+    try:
+        metadata = parse_metadata(match.group("metadata"))
+    except MetadataParseError as exc:
+        state.diagnostics.append(
+            Diagnostic(
+                level="error",
+                code="MNS010",
+                message=f"Invalid metadata for `{env}`: {exc}",
+                source_file=state.source_file,
+                line=line,
+            )
+        )
+        return None
+
     state.fallback_counts[item_type] += 1
-    title = str(metadata.get("title") or default_title(item_type, state.fallback_counts[item_type]))
-    item_id = str(metadata.get("id") or slug_from_title(title) or f"{item_type}-{state.fallback_counts[item_type]}")
-    item_id = unique_id(item_id, state.used_ids)
+    explicit_title = _string_or_none(metadata.get("title"))
+    explicit_id = _string_or_none(metadata.get("id"))
+    title = explicit_title or default_title(item_type, state.fallback_counts[item_type])
+    auto_generated_id = not explicit_id
+    item_id = explicit_id or slug_from_title(title) or f"{item_type}-{state.fallback_counts[item_type]}"
+    if auto_generated_id:
+        item_id = unique_id(item_id, state.used_ids)
+
+    if auto_generated_id:
+        state.diagnostics.append(
+            Diagnostic(
+                level="warning",
+                code="MNS003",
+                message=f"Auto-generated id `{item_id}`; consider adding an explicit id.",
+                source_file=state.source_file,
+                line=line,
+                item_id=item_id,
+            )
+        )
+
+    if not explicit_title:
+        state.diagnostics.append(
+            Diagnostic(
+                level="warning",
+                code="MNS007",
+                message=f"Item `{item_id}` has no title; using `{title}`.",
+                source_file=state.source_file,
+                line=line,
+                item_id=item_id,
+            )
+        )
 
     item = NoteItem(
         id=item_id,
@@ -301,7 +415,10 @@ def _skip_separators(value: str, index: int) -> int:
 
 
 def _read_metadata_value(value: str, index: int) -> tuple[str, int]:
-    if index < len(value) and value[index] == "{":
+    if index >= len(value):
+        raise MetadataParseError("Expected a metadata value.")
+
+    if value[index] == "{":
         depth = 1
         index += 1
         start = index
@@ -311,6 +428,8 @@ def _read_metadata_value(value: str, index: int) -> tuple[str, int]:
             elif value[index] == "}":
                 depth -= 1
             index += 1
+        if depth != 0:
+            raise MetadataParseError("Unclosed braced metadata value.")
         return value[start : index - 1], index
 
     start = index
@@ -330,4 +449,5 @@ def _list_value(value: str | list[str] | None) -> list[str]:
 def _string_or_none(value: str | list[str] | None) -> str | None:
     if value is None or isinstance(value, list):
         return None
-    return value
+    stripped = value.strip()
+    return stripped or None

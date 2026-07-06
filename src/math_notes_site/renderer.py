@@ -9,7 +9,8 @@ from typing import Any
 from importlib import resources
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .extractor import extract_site_data
+from .diagnostics import ExtractionResult, validate_site_data
+from .extractor import extract_site, extract_site_data
 from .graph import build_dependency_graph
 from .models import NoteItem, SiteData
 from .search import build_search_entries
@@ -168,16 +169,22 @@ class SiteRenderer:
                 shutil.copyfile(source_path, destination / asset_name)
 
 
-def load_input_data(path: Path) -> SiteData:
+def load_input_result(path: Path) -> ExtractionResult:
     suffix = path.suffix.lower()
     if suffix == ".json":
-        return load_site_data(path)
+        site_data = load_site_data(path)
+        return ExtractionResult(site_data=site_data, diagnostics=validate_site_data(site_data, source_file=str(path)))
     if suffix == ".tex":
-        return extract_site_data(path)
+        return extract_site(path)
     raise ValueError("Unsupported input extension. Expected a .json or .tex file.")
 
 
-def build_site(input_path: Path, output_dir: Path) -> None:
-    site_data = load_input_data(input_path)
+def load_input_data(path: Path) -> SiteData:
+    return load_input_result(path).site_data
+
+
+def build_site(input_path: Path, output_dir: Path) -> list:
+    result = load_input_result(input_path)
     source_path = input_path if input_path.suffix.lower() == ".json" else None
-    SiteRenderer().render(site_data, output_dir, source_path=source_path)
+    SiteRenderer().render(result.site_data, output_dir, source_path=source_path)
+    return result.diagnostics

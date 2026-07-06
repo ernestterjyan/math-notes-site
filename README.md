@@ -54,6 +54,18 @@ Then visit:
 http://localhost:8000
 ```
 
+## Diagnostics
+
+The build command reports warnings and errors for common authoring issues such as duplicate ids, generated ids, broken dependencies, unattached proofs or solutions, empty bodies, unsupported `mn...` environments, and invalid metadata.
+
+```bash
+math-notes-site build examples/topology/notes.tex --out site --strict
+math-notes-site build examples/topology/notes.tex --out site --diagnostics-json diagnostics.json
+math-notes-site build examples/topology/notes.tex --out site --allow-errors
+```
+
+`--strict` treats warnings as build-blocking. `--allow-errors` renders anyway after printing diagnostics.
+
 ## Development
 
 Run tests with:

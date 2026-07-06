@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import typer
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from .renderer import build_site
+from .diagnostics import Diagnostic, diagnostics_to_jsonable, has_blocking_diagnostics
+from .renderer import SiteRenderer, load_input_result
 
 app = typer.Typer(help="Build a static website from mathematical notes data.", no_args_is_help=True)
 console = Console()
@@ -21,8 +23,27 @@ def main() -> None:
 def build(
     input_path: Path = typer.Argument(..., exists=True, readable=True, dir_okay=False, help="Input SiteData JSON or semantic LaTeX file."),
     out: Path = typer.Option(Path("site"), "--out", "-o", help="Output directory for the generated site."),
+    strict: bool = typer.Option(False, "--strict", help="Treat warnings as build-blocking diagnostics."),
+    allow_errors: bool = typer.Option(False, "--allow-errors", help="Build even when error diagnostics are present."),
+    diagnostics_json: Path | None = typer.Option(None, "--diagnostics-json", help="Write diagnostics to a JSON file."),
 ) -> None:
     """Build a static notes website."""
+    try:
+        result = load_input_result(input_path)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="INPUT_PATH") from exc
+
+    _print_diagnostics(result.diagnostics)
+    if diagnostics_json is not None:
+        diagnostics_json.write_text(
+            json.dumps(diagnostics_to_jsonable(result.diagnostics), indent=2),
+            encoding="utf-8",
+        )
+
+    if has_blocking_diagnostics(result.diagnostics, strict=strict) and not allow_errors:
+        console.print("[red]Build stopped because diagnostics require attention.[/red]")
+        raise typer.Exit(code=1)
+
     with Progress(
         SpinnerColumn(),
         TextColumn("[progress.description]{task.description}"),
@@ -30,12 +51,26 @@ def build(
         transient=True,
     ) as progress:
         progress.add_task("Rendering static site", total=None)
-        try:
-            build_site(input_path, out)
-        except ValueError as exc:
-            raise typer.BadParameter(str(exc), param_hint="INPUT_PATH") from exc
+        source_path = input_path if input_path.suffix.lower() == ".json" else None
+        SiteRenderer().render(result.site_data, out, source_path=source_path)
 
     console.print(f"[green]Built site[/green] at [bold]{out}[/bold]")
+
+
+def _print_diagnostics(diagnostics: list[Diagnostic]) -> None:
+    for diagnostic in diagnostics:
+        label = "Warning" if diagnostic.level == "warning" else "Error"
+        style = "yellow" if diagnostic.level == "warning" else "red"
+        location = _diagnostic_location(diagnostic)
+        console.print(f"[{style}]{label} {diagnostic.code}:[/{style}] {diagnostic.message}{location}")
+
+
+def _diagnostic_location(diagnostic: Diagnostic) -> str:
+    if diagnostic.source_file and diagnostic.line:
+        return f" ({diagnostic.source_file}:{diagnostic.line})"
+    if diagnostic.source_file:
+        return f" ({diagnostic.source_file})"
+    return ""
 
 
 if __name__ == "__main__":
