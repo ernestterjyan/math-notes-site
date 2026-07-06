@@ -69,3 +69,57 @@ def test_renderer_item_page_includes_breadcrumb(tmp_path: Path) -> None:
     assert "2.2 Euclidean Compactness" in html
     assert "Heine--Borel Theorem" in html
     assert "In this section" in html
+
+
+def test_renderer_creates_collection_pages(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    assert (tmp_path / "theorems" / "index.html").exists()
+    assert (tmp_path / "definitions" / "index.html").exists()
+    assert (tmp_path / "exercises" / "index.html").exists()
+    assert (tmp_path / "examples" / "index.html").exists()
+    assert (tmp_path / "notation" / "index.html").exists()
+
+
+def test_theorem_collection_contains_heine_borel(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    html = (tmp_path / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Heine--Borel Theorem" in html
+    assert "dependencies" in html
+
+
+def test_definition_collection_contains_topology_definitions(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    html = (tmp_path / "definitions" / "index.html").read_text(encoding="utf-8")
+    assert "Hausdorff space" in html
+    assert "Compact space" in html
+
+
+def test_exercise_collection_shows_solution_status(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    html = (tmp_path / "exercises" / "index.html").read_text(encoding="utf-8")
+    assert "solution available" in html
+    assert "no solution" in html
+
+
+def test_navigation_contains_collection_links(tmp_path: Path) -> None:
+    site_data = extract_site_data(Path("examples/topology/notes.tex"))
+
+    SiteRenderer().render(site_data, tmp_path)
+
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "theorems/index.html" in html
+    assert "definitions/index.html" in html
+    assert "exercises/index.html" in html
+    assert "notation/index.html" in html

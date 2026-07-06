@@ -25,7 +25,11 @@
         <div id="search-results" class="search-results" hidden></div>
       </div>
       <nav class="top-links" aria-label="Site views">
-        <a href="{{ nav_prefix | default('') }}index.html">Notes</a>
+        <a href="{{ nav_prefix | default('') }}index.html">Home</a>
+        <a href="{{ nav_prefix | default('') }}theorems/index.html">Theorems</a>
+        <a href="{{ nav_prefix | default('') }}definitions/index.html">Definitions</a>
+        <a href="{{ nav_prefix | default('') }}exercises/index.html">Exercises</a>
+        <a href="{{ nav_prefix | default('') }}notation/index.html">Notation</a>
         <a href="{{ nav_prefix | default('') }}tags/index.html">Tags</a>
         <a href="{{ nav_prefix | default('') }}graph.html">Graph</a>
         {% if pdf_url %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ collection_title }}{% endblock %}
+
+{% block content %}
+  <header class="page-title">
+    <h1>{{ collection_title }}</h1>
+    <p>{{ collection_description }} {{ collection_count }} items.</p>
+  </header>
+
+  {% for course_group in grouped_courses %}
+    <section class="chapter-section collection-course">
+      <header class="chapter-heading">
+        <h2>{{ course_group["course"].title }}</h2>
+      </header>
+      {% for chapter_group in course_group["chapters"] %}
+        <section class="collection-chapter">
+          <header class="section-heading">
+            <h3>{% if chapter_group["chapter"].number %}<span>{{ chapter_group["chapter"].number }}</span>{% endif %}{{ chapter_group["chapter"].title }}</h3>
+          </header>
+          {% for section_group in chapter_group["sections"] %}
+            <section class="note-section collection-section">
+              <header class="section-heading compact">
+                <h3>{% if section_group["section"].number %}<span>{{ section_group["section"].number }}</span>{% endif %}{{ section_group["section"].title }}</h3>
+                <p>{{ section_group["items"] | length }} items</p>
+              </header>
+
+              {% if collection_mode == "notation" %}
+                <div class="notation-list">
+                  {% for item in section_group["items"] %}
+                    <article class="notation-row note-{{ item.type }}">
+                      <div>
+                        <div class="card-meta">
+                          <span class="item-type type-{{ item.type }}">{{ item.type }}</span>
+                          {% if item.number %}<span class="item-number">{{ item.number }}</span>{% endif %}
+                        </div>
+                        <h4><a href="../{{ item.id | item_url }}">{{ item.title }}</a></h4>
+                      </div>
+                      <div class="body-content compact-body">{{ item.body | safe }}</div>
+                    </article>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="collection-list">
+                  {% for item in section_group["items"] %}
+                    <article class="collection-item note-{{ item.type }}">
+                      <div class="collection-main">
+                        <div class="card-meta">
+                          <span class="item-type type-{{ item.type }}">{{ item.type }}</span>
+                          {% if item.number %}<span class="item-number">{{ item.number }}</span>{% endif %}
+                          {% if collection_mode == "theorems" %}<span class="item-number">{{ item.uses | length }} dependencies</span>{% endif %}
+                          {% if collection_mode == "exercises" %}
+                            <span class="item-number">{% if item.solution %}solution available{% else %}no solution{% endif %}</span>
+                          {% endif %}
+                        </div>
+                        <h4><a href="../{{ item.id | item_url }}">{{ item.title }}</a></h4>
+                        <div class="tag-row">
+                          {% for tag in item.tags %}
+                            <a class="tag" href="../{{ tag | tag_url }}">{{ tag }}</a>
+                          {% endfor %}
+                        </div>
+                      </div>
+                      <a class="collection-link" href="../{{ item.id | item_url }}">Open</a>
+                    </article>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </section>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </section>
+  {% else %}
+    <p class="empty-state">No items found.</p>
+  {% endfor %}
+{% endblock %}

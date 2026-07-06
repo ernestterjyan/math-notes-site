@@ -17,6 +17,40 @@ from .pdf import PdfAsset, copy_pdf_asset
 from .search import build_search_entries
 
 
+
+COLLECTIONS: dict[str, dict[str, object]] = {
+    "theorems": {
+        "title": "Theorems",
+        "description": "Theorems, lemmas, propositions, and corollaries grouped by their place in the notes.",
+        "types": {"theorem", "lemma", "proposition", "corollary"},
+        "mode": "theorems",
+    },
+    "definitions": {
+        "title": "Definitions",
+        "description": "Definitions grouped by course, chapter, and section.",
+        "types": {"definition"},
+        "mode": "default",
+    },
+    "exercises": {
+        "title": "Exercises",
+        "description": "Exercises with solution availability shown when present.",
+        "types": {"exercise"},
+        "mode": "exercises",
+    },
+    "examples": {
+        "title": "Examples",
+        "description": "Examples collected from the notes.",
+        "types": {"example"},
+        "mode": "default",
+    },
+    "notation": {
+        "title": "Notation",
+        "description": "Notation entries used throughout the notes.",
+        "types": {"notation"},
+        "mode": "notation",
+    },
+}
+
 def project_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
@@ -61,6 +95,8 @@ class SiteRenderer:
         (output_dir / "items").mkdir(exist_ok=True)
         (output_dir / "tags").mkdir(exist_ok=True)
         (output_dir / "assets").mkdir(exist_ok=True)
+        for collection_slug in COLLECTIONS:
+            (output_dir / collection_slug).mkdir(exist_ok=True)
 
         items = site_data.all_items()
         items_by_id = {item.id: item for item in items}
@@ -88,6 +124,8 @@ class SiteRenderer:
                     "section_items": section_items,
                 },
             )
+
+        self._render_collections(site_data, output_dir, base_context)
 
         self._render_template("tags.html", output_dir / "tags" / "index.html", base_context | {"tags": tags})
         for tag, tag_items in tags.items():
@@ -121,7 +159,7 @@ class SiteRenderer:
         destination.write_text(template.render(**context), encoding="utf-8")
 
     def _prepare_output_dir(self, output_dir: Path) -> None:
-        generated_dirs = ["items", "tags", "assets"]
+        generated_dirs = ["items", "tags", "assets", *COLLECTIONS.keys()]
         generated_files = ["index.html", "graph.html", "search.json", "data.json"]
 
         for name in generated_dirs:
@@ -150,6 +188,50 @@ class SiteRenderer:
             "pdf_url": pdf_url,
         }
 
+
+
+    def _render_collections(self, site_data: SiteData, output_dir: Path, base_context: dict[str, Any]) -> None:
+        for slug, config in COLLECTIONS.items():
+            grouped_courses = self._collection_groups(site_data, config["types"])
+            collection_items = [
+                item
+                for course in grouped_courses
+                for chapter in course["chapters"]
+                for section in chapter["sections"]
+                for item in section["items"]
+            ]
+            self._render_template(
+                "collection.html",
+                output_dir / slug / "index.html",
+                base_context
+                | {
+                    "asset_prefix": "../",
+                    "nav_prefix": "../",
+                    "collection_slug": slug,
+                    "collection_title": config["title"],
+                    "collection_description": config["description"],
+                    "collection_mode": config["mode"],
+                    "grouped_courses": grouped_courses,
+                    "collection_count": len(collection_items),
+                },
+            )
+
+    def _collection_groups(self, site_data: SiteData, item_types: object) -> list[dict[str, Any]]:
+        type_set = set(item_types)
+        grouped_courses: list[dict[str, Any]] = []
+        for course in site_data.courses:
+            grouped_chapters: list[dict[str, Any]] = []
+            for chapter in course.chapters:
+                grouped_sections: list[dict[str, Any]] = []
+                for section in chapter.sections:
+                    section_items = [item for item in section.items if item.type in type_set]
+                    if section_items:
+                        grouped_sections.append({"section": section, "items": section_items})
+                if grouped_sections:
+                    grouped_chapters.append({"chapter": chapter, "sections": grouped_sections})
+            if grouped_chapters:
+                grouped_courses.append({"course": course, "chapters": grouped_chapters})
+        return grouped_courses
 
     def _item_locations(self, site_data: SiteData) -> dict[str, dict[str, Any]]:
         locations: dict[str, dict[str, Any]] = {}

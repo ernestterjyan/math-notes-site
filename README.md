@@ -19,6 +19,7 @@ The generated site includes:
 
 - `index.html`
 - item pages under `items/`
+- collection pages for theorems, definitions, exercises, examples, and notation
 - tag index and tag pages under `tags/`
 - `graph.html` with a Mermaid dependency graph
 - `search.json` and a small browser search script
