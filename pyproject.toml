@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "math-notes-site"
+version = "0.1.0"
+description = "Static site generator for mathematical lecture notes."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "math-notes-site contributors" }
+]
+license = { text = "MIT" }
+dependencies = [
+  "jinja2>=3.1",
+  "pydantic>=2.0",
+  "rich>=13.0",
+  "typer>=0.12"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0"
+]
+
+[project.scripts]
+math-notes-site = "math_notes_site.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+math_notes_site = ["assets/*.css", "assets/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

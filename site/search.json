@@ -1,0 +1,263 @@
+[
+  {
+    "id": "metric-space",
+    "title": "Metric Space",
+    "type": "definition",
+    "tags": [
+      "metric-spaces",
+      "foundations"
+    ],
+    "url": "items/metric-space.html",
+    "text": "A metric space is a pair $(X,d)$ where $X$ is a set and $d:X\\times X\\to \\mathbb{R}_{\\ge 0}$ satisfies positivity, symmetry, and the triangle inequality."
+  },
+  {
+    "id": "open-ball",
+    "title": "Open Ball",
+    "type": "definition",
+    "tags": [
+      "metric-spaces",
+      "open-sets"
+    ],
+    "url": "items/open-ball.html",
+    "text": "For $x\\in X$ and $r>0$, the open ball centered at $x$ of radius $r$ is $B_r(x)=\\{y\\in X:d(x,y)"
+  },
+  {
+    "id": "bounded-set",
+    "title": "Bounded Set",
+    "type": "definition",
+    "tags": [
+      "metric-spaces",
+      "boundedness"
+    ],
+    "url": "items/bounded-set.html",
+    "text": "A subset $A\\subseteq X$ of a metric space is bounded if there are $x\\in X$ and $R>0$ such that $A\\subseteq B_R(x)$."
+  },
+  {
+    "id": "closed-set",
+    "title": "Closed Set",
+    "type": "definition",
+    "tags": [
+      "closed-sets",
+      "limits"
+    ],
+    "url": "items/closed-set.html",
+    "text": "A subset $F\\subseteq X$ is closed if every convergent sequence in $F$ has its limit in $F$."
+  },
+  {
+    "id": "closed-interval-example",
+    "title": "Closed Intervals in the Real Line",
+    "type": "example",
+    "tags": [
+      "closed-sets",
+      "real-line"
+    ],
+    "url": "items/closed-interval-example.html",
+    "text": "The interval $[a,b]\\subset \\mathbb{R}$ is closed: if $x_n\\in [a,b]$ and $x_n\\to x$, then $a\\le x\\le b$."
+  },
+  {
+    "id": "bounded-interval-example",
+    "title": "Bounded Intervals",
+    "type": "example",
+    "tags": [
+      "boundedness",
+      "real-line"
+    ],
+    "url": "items/bounded-interval-example.html",
+    "text": "Every interval $[a,b]$ is bounded in $\\mathbb{R}$ because $[a,b]\\subseteq B_R(0)$ for any $R>\\max\\{|a|,|b|\\}$."
+  },
+  {
+    "id": "closed-sets-exercise",
+    "title": "Closed Sets and Complements",
+    "type": "exercise",
+    "tags": [
+      "closed-sets",
+      "open-sets"
+    ],
+    "url": "items/closed-sets-exercise.html",
+    "text": "Show that in a metric space, $F$ is closed if and only if $X\\setminus F$ is open."
+  },
+  {
+    "id": "hausdorff-space",
+    "title": "Hausdorff Space",
+    "type": "definition",
+    "tags": [
+      "hausdorff",
+      "separation"
+    ],
+    "url": "items/hausdorff-space.html",
+    "text": "A topological space $X$ is Hausdorff if for every pair $x\\ne y$ there exist disjoint open sets $U,V\\subseteq X$ with $x\\in U$ and $y\\in V$."
+  },
+  {
+    "id": "compact-space",
+    "title": "Compact Space",
+    "type": "definition",
+    "tags": [
+      "compactness",
+      "open-covers"
+    ],
+    "url": "items/compact-space.html",
+    "text": "A space $X$ is compact if every open cover of $X$ admits a finite subcover."
+  },
+  {
+    "id": "compact-subset",
+    "title": "Compact Subset",
+    "type": "definition",
+    "tags": [
+      "compactness",
+      "subspaces"
+    ],
+    "url": "items/compact-subset.html",
+    "text": "A subset $K\\subseteq X$ is compact if it is compact with the subspace topology inherited from $X$."
+  },
+  {
+    "id": "finite-set-compact-example",
+    "title": "Finite Sets Are Compact",
+    "type": "example",
+    "tags": [
+      "compactness",
+      "examples"
+    ],
+    "url": "items/finite-set-compact-example.html",
+    "text": "Every finite topological space is compact: choose, for each point, one member of the cover containing it."
+  },
+  {
+    "id": "compact-hausdorff-closed",
+    "title": "Compact Subsets of Hausdorff Spaces Are Closed",
+    "type": "theorem",
+    "tags": [
+      "compactness",
+      "hausdorff",
+      "closed-sets"
+    ],
+    "url": "items/compact-hausdorff-closed.html",
+    "text": "If $K$ is compact and $X$ is Hausdorff, then $K$ is closed in $X$. For $x\\notin K$, separate $x$ from each $y\\in K$ by disjoint neighborhoods. Compactness gives finitely many neighborhoods covering $K$; intersect the co..."
+  },
+  {
+    "id": "closed-subset-compact",
+    "title": "Closed Subsets of Compact Spaces Are Compact",
+    "type": "proposition",
+    "tags": [
+      "compactness",
+      "closed-sets"
+    ],
+    "url": "items/closed-subset-compact.html",
+    "text": "If $X$ is compact and $F\\subseteq X$ is closed, then $F$ is compact. Given an open cover of $F$, add $X\\setminus F$ to obtain an open cover of $X$. A finite subcover restricts to a finite subcover of $F$."
+  },
+  {
+    "id": "compactness-cover-exercise",
+    "title": "Open Cover of a Finite Union",
+    "type": "exercise",
+    "tags": [
+      "compactness",
+      "open-covers"
+    ],
+    "url": "items/compactness-cover-exercise.html",
+    "text": "Prove that a finite union of compact subsets of a topological space is compact."
+  },
+  {
+    "id": "hausdorff-exercise",
+    "title": "Uniqueness of Limits",
+    "type": "exercise",
+    "tags": [
+      "hausdorff",
+      "limits"
+    ],
+    "url": "items/hausdorff-exercise.html",
+    "text": "Show that a sequence in a Hausdorff space has at most one limit."
+  },
+  {
+    "id": "bolzano-weierstrass",
+    "title": "Bolzano-Weierstrass Theorem",
+    "type": "theorem",
+    "tags": [
+      "compactness",
+      "sequences",
+      "real-line"
+    ],
+    "url": "items/bolzano-weierstrass.html",
+    "text": "Every bounded sequence in $\\mathbb{R}^n$ has a convergent subsequence. Bisect a bounded box containing the sequence and choose a sub-box containing infinitely many terms. Iterating gives nested boxes with diameters tend..."
+  },
+  {
+    "id": "sequential-compactness-implies-compactness",
+    "title": "Sequential Compactness Implies Compactness in Euclidean Space",
+    "type": "lemma",
+    "tags": [
+      "compactness",
+      "sequences",
+      "euclidean-space"
+    ],
+    "url": "items/sequential-compactness-implies-compactness.html",
+    "text": "In $\\mathbb{R}^n$, a closed and bounded set is sequentially compact, and sequential compactness implies compactness. Use Bolzano-Weierstrass to obtain a convergent subsequence. Closedness keeps the limit in the set. The..."
+  },
+  {
+    "id": "heine-borel",
+    "title": "Heine-Borel Theorem",
+    "type": "theorem",
+    "tags": [
+      "compactness",
+      "closed-sets",
+      "boundedness",
+      "euclidean-space"
+    ],
+    "url": "items/heine-borel.html",
+    "text": "A subset $K\\subseteq \\mathbb{R}^n$ is compact if and only if it is closed and bounded. Compact subsets of metric spaces are bounded and closed. Conversely, a closed and bounded subset of $\\mathbb{R}^n$ is sequentially c..."
+  },
+  {
+    "id": "compact-image-continuous",
+    "title": "Continuous Images of Compact Sets",
+    "type": "proposition",
+    "tags": [
+      "compactness",
+      "continuous-maps"
+    ],
+    "url": "items/compact-image-continuous.html",
+    "text": "If $f:X\\to Y$ is continuous and $K\\subseteq X$ is compact, then $f(K)$ is compact. Pull back an open cover of $f(K)$ along $f$. Compactness gives finitely many preimages covering $K$, whose original sets cover $f(K)$."
+  },
+  {
+    "id": "extreme-value-theorem",
+    "title": "Extreme Value Theorem",
+    "type": "theorem",
+    "tags": [
+      "compactness",
+      "continuous-maps",
+      "real-line"
+    ],
+    "url": "items/extreme-value-theorem.html",
+    "text": "A continuous function $f:K\\to \\mathbb{R}$ on a compact set $K$ attains its maximum and minimum. The image $f(K)$ is compact in $\\mathbb{R}$, hence closed and bounded by Heine-Borel. Its supremum and infimum belong to $f..."
+  },
+  {
+    "id": "heine-borel-exercise",
+    "title": "Compactness of a Rectangle",
+    "type": "exercise",
+    "tags": [
+      "compactness",
+      "boundedness",
+      "euclidean-space"
+    ],
+    "url": "items/heine-borel-exercise.html",
+    "text": "Use Heine-Borel to prove that $[a,b]\\times[c,d]\\subset \\mathbb{R}^2$ is compact."
+  },
+  {
+    "id": "bolzano-weierstrass-exercise",
+    "title": "Subsequence in a Bounded Sequence",
+    "type": "exercise",
+    "tags": [
+      "sequences",
+      "boundedness"
+    ],
+    "url": "items/bolzano-weierstrass-exercise.html",
+    "text": "Find a convergent subsequence of $x_n=(\\sin n,\\cos n)$ in $\\mathbb{R}^2$, or explain why one must exist."
+  },
+  {
+    "id": "closed-bounded-not-compact-exercise",
+    "title": "Beyond Euclidean Space",
+    "type": "exercise",
+    "tags": [
+      "compactness",
+      "boundedness",
+      "metric-spaces"
+    ],
+    "url": "items/closed-bounded-not-compact-exercise.html",
+    "text": "Give an example of a metric space where a closed and bounded subset is not compact."
+  }
+]

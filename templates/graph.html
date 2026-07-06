@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Dependency Graph{% endblock %}
+
+{% block head %}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  </script>
+{% endblock %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>Dependency Graph</h1>
+    <p>Edges point from a used result to the item that depends on it.</p>
+  </div>
+  <div class="graph-panel">
+    <pre class="mermaid">{{ graph_definition }}</pre>
+  </div>
+{% endblock %}

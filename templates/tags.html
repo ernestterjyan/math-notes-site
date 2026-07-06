@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% set nav_prefix = "../" %}
+{% set asset_prefix = "../" %}
+
+{% block title %}Tags{% endblock %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>Tags</h1>
+    <p>{{ tags | length }} topic labels in this dataset.</p>
+  </div>
+  <div class="tag-index">
+    {% for tag, tag_items in tags.items() %}
+      <a class="tag-index-row" href="{{ tag }}.html">
+        <span>{{ tag }}</span>
+        <strong>{{ tag_items | length }}</strong>
+      </a>
+    {% endfor %}
+  </div>
+{% endblock %}

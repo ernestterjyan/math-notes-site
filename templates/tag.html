@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% set nav_prefix = "../" %}
+{% set asset_prefix = "../" %}
+
+{% block title %}Tag: {{ tag }}{% endblock %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>{{ tag }}</h1>
+    <p>{{ items | length }} notes tagged with {{ tag }}.</p>
+  </div>
+  <div class="item-list">
+    {% for item in items %}
+      <article class="note-card note-{{ item.type }}">
+        <div class="card-meta">
+          <span class="item-type">{{ item.type }}</span>
+          {% if item.number %}<span>{{ item.number }}</span>{% endif %}
+        </div>
+        <h2><a href="../{{ item.id | item_url }}">{{ item.title }}</a></h2>
+        <div class="body-content">{{ item.body | safe }}</div>
+        <div class="tag-row">
+          {% for item_tag in item.tags %}
+            <a class="tag" href="{{ item_tag }}.html">{{ item_tag }}</a>
+          {% endfor %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

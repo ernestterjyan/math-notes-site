@@ -1,0 +1,131 @@
+from __future__ import annotations
+
+import json
+import shutil
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+from importlib import resources
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from .graph import build_dependency_graph
+from .models import NoteItem, SiteData
+from .search import build_search_entries
+
+
+def project_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def template_dir() -> Path:
+    return project_root() / "templates"
+
+
+def load_site_data(path: Path) -> SiteData:
+    return SiteData.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def item_url(item_id: str) -> str:
+    return f"items/{item_id}.html"
+
+
+def tag_url(tag: str) -> str:
+    return f"tags/{tag}.html"
+
+
+class SiteRenderer:
+    def __init__(self, template_path: Path | None = None) -> None:
+        self.template_path = template_path or template_dir()
+        self.env = Environment(
+            loader=FileSystemLoader(self.template_path),
+            autoescape=select_autoescape(["html", "xml"]),
+            trim_blocks=True,
+            lstrip_blocks=True,
+        )
+        self.env.filters["item_url"] = item_url
+        self.env.filters["tag_url"] = tag_url
+
+    def render(self, site_data: SiteData, output_dir: Path, source_path: Path | None = None) -> None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / "items").mkdir(exist_ok=True)
+        (output_dir / "tags").mkdir(exist_ok=True)
+        (output_dir / "assets").mkdir(exist_ok=True)
+
+        items = site_data.all_items()
+        items_by_id = {item.id: item for item in items}
+        tags = self._tags_for(items)
+        base_context = self._base_context(site_data, items_by_id, tags)
+
+        self._render_template("index.html", output_dir / "index.html", base_context | {"items": items})
+
+        for item in items:
+            dependencies = [items_by_id[item_id] for item_id in item.uses if item_id in items_by_id]
+            used_by = [candidate for candidate in items if item.id in candidate.uses]
+            self._render_template(
+                "item.html",
+                output_dir / "items" / f"{item.id}.html",
+                base_context | {"item": item, "dependencies": dependencies, "used_by": used_by},
+            )
+
+        self._render_template("tags.html", output_dir / "tags" / "index.html", base_context | {"tags": tags})
+        for tag, tag_items in tags.items():
+            self._render_template(
+                "tag.html",
+                output_dir / "tags" / f"{tag}.html",
+                base_context | {"tag": tag, "items": tag_items},
+            )
+
+        graph_definition = build_dependency_graph(site_data)
+        self._render_template(
+            "graph.html",
+            output_dir / "graph.html",
+            base_context | {"graph_definition": graph_definition},
+        )
+
+        search_entries = build_search_entries(site_data)
+        (output_dir / "search.json").write_text(
+            json.dumps(search_entries, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+        data_json = site_data.model_dump_json(indent=2)
+        if source_path:
+            data_json = source_path.read_text(encoding="utf-8")
+        (output_dir / "data.json").write_text(data_json, encoding="utf-8")
+        self._copy_assets(output_dir / "assets")
+
+    def _render_template(self, template_name: str, destination: Path, context: dict[str, Any]) -> None:
+        template = self.env.get_template(template_name)
+        destination.write_text(template.render(**context), encoding="utf-8")
+
+    def _base_context(
+        self,
+        site_data: SiteData,
+        items_by_id: dict[str, NoteItem],
+        tags: dict[str, list[NoteItem]],
+    ) -> dict[str, Any]:
+        return {
+            "site": site_data,
+            "items_by_id": items_by_id,
+            "tag_counts": {tag: len(items) for tag, items in tags.items()},
+        }
+
+    def _tags_for(self, items: list[NoteItem]) -> dict[str, list[NoteItem]]:
+        tags: dict[str, list[NoteItem]] = defaultdict(list)
+        for item in items:
+            for tag in item.tags:
+                tags[tag].append(item)
+        return dict(sorted(tags.items(), key=lambda pair: pair[0]))
+
+    def _copy_assets(self, destination: Path) -> None:
+        asset_root = resources.files("math_notes_site").joinpath("assets")
+        for asset_name in ("style.css", "search.js"):
+            source = asset_root.joinpath(asset_name)
+            with resources.as_file(source) as source_path:
+                shutil.copyfile(source_path, destination / asset_name)
+
+
+def build_site(input_path: Path, output_dir: Path) -> None:
+    site_data = load_site_data(input_path)
+    SiteRenderer().render(site_data, output_dir, source_path=input_path)

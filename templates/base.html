@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site.courses[0].title if site.courses else "Math Notes" }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset_prefix | default('') }}assets/style.css">
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] },
+        svg: { fontCache: "global" }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <div class="site-shell">
+      <aside class="left-sidebar" aria-label="Courses and sections">
+        <a class="brand" href="{{ nav_prefix | default('') }}index.html">math-notes-site</a>
+        <nav class="course-nav">
+          {% for course in site.courses %}
+            <section class="course-block">
+              <h2>{{ course.title }}</h2>
+              {% for section in course.sections %}
+                <div class="section-block">
+                  <a class="section-link" href="{{ nav_prefix | default('') }}index.html#{{ section.id }}">
+                    {% if section.number %}<span>{{ section.number }}</span>{% endif %}{{ section.title }}
+                  </a>
+                  <ol>
+                    {% for nav_item in section.items %}
+                      <li>
+                        <a href="{{ nav_prefix | default('') }}{{ nav_item.id | item_url }}">
+                          {% if nav_item.number %}<span>{{ nav_item.number }}</span>{% endif %}{{ nav_item.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ol>
+                </div>
+              {% endfor %}
+            </section>
+          {% endfor %}
+        </nav>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="search-box" role="search">
+            <input id="site-search" type="search" placeholder="Search definitions, theorems, examples" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+          </div>
+          <nav class="top-links" aria-label="Site views">
+            <a href="{{ nav_prefix | default('') }}index.html">Notes</a>
+            <a href="{{ nav_prefix | default('') }}tags/index.html">Tags</a>
+            <a href="{{ nav_prefix | default('') }}graph.html">Graph</a>
+          </nav>
+        </header>
+
+        <div class="content-frame">
+          <main class="content">
+            {% block content %}{% endblock %}
+          </main>
+          {% block right_sidebar %}{% endblock %}
+        </div>
+      </div>
+    </div>
+    <script defer src="{{ asset_prefix | default('') }}assets/search.js"></script>
+  </body>
+</html>

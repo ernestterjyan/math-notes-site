@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% set nav_prefix = "../" %}
+{% set asset_prefix = "../" %}
+
+{% block title %}{{ item.title }}{% endblock %}
+
+{% block content %}
+  <article class="item-page note-{{ item.type }}">
+    <div class="card-meta">
+      <span class="item-type">{{ item.type }}</span>
+      {% if item.number %}<span>{{ item.number }}</span>{% endif %}
+      {% if item.source_file %}<span>{{ item.source_file }}</span>{% endif %}
+    </div>
+    <h1>{{ item.title }}</h1>
+    <div class="body-content">{{ item.body | safe }}</div>
+    {% if item.proof %}
+      <details class="proof-toggle" open>
+        <summary>Proof</summary>
+        <div>{{ item.proof | safe }}</div>
+      </details>
+    {% endif %}
+  </article>
+{% endblock %}
+
+{% block right_sidebar %}
+  <aside class="right-sidebar" aria-label="Item metadata">
+    <section>
+      <h2>Tags</h2>
+      <div class="tag-row stacked">
+        {% for tag in item.tags %}
+          <a class="tag" href="../{{ tag | tag_url }}">{{ tag }}</a>
+        {% else %}
+          <p>No tags.</p>
+        {% endfor %}
+      </div>
+    </section>
+    <section>
+      <h2>Uses</h2>
+      <ul class="meta-list">
+        {% for dependency in dependencies %}
+          <li><a href="{{ dependency.id }}.html">{{ dependency.title }}</a></li>
+        {% else %}
+          <li>No dependencies.</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>Used By</h2>
+      <ul class="meta-list">
+        {% for dependent in used_by %}
+          <li><a href="{{ dependent.id }}.html">{{ dependent.title }}</a></li>
+        {% else %}
+          <li>No reverse dependencies.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+{% endblock %}
