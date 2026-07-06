@@ -40,6 +40,37 @@ math-notes-site build examples/topology/mock_data.json --out site
 math-notes-site build examples/topology/notes.tex --out site
 ```
 
+## LaTeX Package
+
+The repository includes `latex/mathnotessite.sty`, which defines the same semantic commands and environments used by the extractor. This lets a notes file compile as a normal PDF and also build as a website.
+
+Use it from a `.tex` file like this:
+
+```tex
+\documentclass{article}
+\usepackage{../../latex/mathnotessite}
+
+\begin{document}
+\mnCourse{id=topology,title={Topology}}
+
+\begin{mnTheorem}[
+id=heine-borel,
+title={Heine--Borel Theorem},
+tags={compactness,Rn,closed,bounded},
+uses={bolzano-weierstrass}
+]
+A subset $K \subset \mathbb{R}^n$ is compact iff it is closed and bounded.
+\end{mnTheorem}
+\end{document}
+```
+
+Compile the example PDF with:
+
+```bash
+cd examples/topology
+pdflatex notes.tex
+```
+
 ## Open Locally
 
 Serve the generated static files:

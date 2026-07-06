@@ -1,0 +1,132 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathnotessite}[2026/07/06 Semantic math notes environments]
+
+\RequirePackage{xparse}
+\RequirePackage{amsthm}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{xcolor}
+
+\ExplSyntaxOn
+\tl_new:N \l_mns_id_tl
+\tl_new:N \l_mns_title_tl
+\tl_new:N \l_mns_tags_tl
+\tl_new:N \l_mns_uses_tl
+\tl_new:N \l_mns_number_tl
+
+\keys_define:nn { mathnotessite / meta }
+  {
+    id .tl_set:N = \l_mns_id_tl,
+    title .tl_set:N = \l_mns_title_tl,
+    tags .tl_set:N = \l_mns_tags_tl,
+    uses .tl_set:N = \l_mns_uses_tl,
+    number .tl_set:N = \l_mns_number_tl,
+    unknown .code:n = {}
+  }
+
+\cs_new_protected:Npn \mns_meta_clear:
+  {
+    \tl_clear:N \l_mns_id_tl
+    \tl_clear:N \l_mns_title_tl
+    \tl_clear:N \l_mns_tags_tl
+    \tl_clear:N \l_mns_uses_tl
+    \tl_clear:N \l_mns_number_tl
+  }
+
+\cs_new_protected:Npn \mns_meta_parse:n #1
+  {
+    \mns_meta_clear:
+    \keys_set:nn { mathnotessite / meta } { #1 }
+  }
+
+\cs_new:Npn \mns_heading_text:n #1
+  {
+    #1
+    \tl_if_blank:VF \l_mns_number_tl {~\l_mns_number_tl}
+    \tl_if_blank:VF \l_mns_title_tl {~(\l_mns_title_tl)}
+  }
+
+\cs_new_protected:Npn \mns_block_begin:nn #1#2
+  {
+    \par\medskip
+    \begingroup
+    \noindent\textbf{\mns_heading_text:n {#1}.}\quad
+    #2
+    \ignorespaces
+  }
+
+\cs_new_protected:Npn \mns_block_end:
+  {
+    \par\endgroup\medskip
+  }
+
+\cs_new:Npn \mns_structure_title:n #1
+  {
+    \tl_if_blank:VTF \l_mns_number_tl
+      { #1 }
+      { \l_mns_number_tl\quad #1 }
+  }
+
+\NewDocumentCommand{\mnCourse}{ m }
+  {
+    \mns_meta_parse:n {#1}
+    \tl_if_blank:VF \l_mns_title_tl
+      {
+        \begin{center}
+          {\LARGE\bfseries \l_mns_title_tl\par}
+        \end{center}
+      }
+  }
+
+\NewDocumentCommand{\mnChapter}{ m }
+  {
+    \mns_meta_parse:n {#1}
+    \section*{\mns_structure_title:n {\l_mns_title_tl}}
+  }
+
+\NewDocumentCommand{\mnSection}{ m }
+  {
+    \mns_meta_parse:n {#1}
+    \subsection*{\mns_structure_title:n {\l_mns_title_tl}}
+  }
+
+\NewDocumentEnvironment{mnDefinition}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Definition} {} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnTheorem}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Theorem} {\itshape} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnLemma}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Lemma} {\itshape} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnProposition}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Proposition} {\itshape} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnCorollary}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Corollary} {\itshape} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnExample}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Example} {} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnExercise}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Exercise} {} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnNotation}{ O{} }
+  { \mns_meta_parse:n {#1} \mns_block_begin:nn {Notation} {} }
+  { \mns_block_end: }
+
+\NewDocumentEnvironment{mnProof}{ O{} }
+  { \begin{proof} }
+  { \end{proof} }
+
+\NewDocumentEnvironment{mnSolution}{ O{} }
+  { \begin{proof}[Solution] }
+  { \end{proof} }
+\ExplSyntaxOff
