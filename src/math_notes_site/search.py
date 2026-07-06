@@ -36,7 +36,7 @@ def plain_text(value: str) -> str:
 
 
 def excerpt_for(item: NoteItem, limit: int = 220) -> str:
-    text = plain_text(" ".join(part for part in [item.body, item.proof or ""] if part))
+    text = plain_text(" ".join(part for part in [item.body, item.proof or "", item.solution or ""] if part))
     if len(text) <= limit:
         return text
     return text[: limit - 1].rstrip() + "..."

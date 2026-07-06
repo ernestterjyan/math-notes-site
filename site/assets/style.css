@@ -343,7 +343,8 @@ a:hover {
   padding: 6px 8px;
 }
 
-.proof-toggle {
+.proof-toggle,
+.solution-toggle {
   background: var(--surface-alt);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -351,12 +352,14 @@ a:hover {
   padding: 10px 12px;
 }
 
-.proof-toggle summary {
+.proof-toggle summary,
+.solution-toggle summary {
   cursor: pointer;
   font-weight: 700;
 }
 
-.proof-toggle div {
+.proof-toggle div,
+.solution-toggle div {
   font-family: var(--serif);
   line-height: 1.65;
   margin-top: 10px;

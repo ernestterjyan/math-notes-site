@@ -19,7 +19,7 @@ def main() -> None:
 
 @app.command()
 def build(
-    input_path: Path = typer.Argument(..., exists=True, readable=True, dir_okay=False, help="Input SiteData JSON file."),
+    input_path: Path = typer.Argument(..., exists=True, readable=True, dir_okay=False, help="Input SiteData JSON or semantic LaTeX file."),
     out: Path = typer.Option(Path("site"), "--out", "-o", help="Output directory for the generated site."),
 ) -> None:
     """Build a static notes website."""
@@ -30,7 +30,10 @@ def build(
         transient=True,
     ) as progress:
         progress.add_task("Rendering static site", total=None)
-        build_site(input_path, out)
+        try:
+            build_site(input_path, out)
+        except ValueError as exc:
+            raise typer.BadParameter(str(exc), param_hint="INPUT_PATH") from exc
 
     console.print(f"[green]Built site[/green] at [bold]{out}[/bold]")
 

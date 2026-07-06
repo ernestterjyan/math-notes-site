@@ -15,6 +15,6 @@
     <p>Edges point from a used result to the item that depends on it.</p>
   </div>
   <div class="graph-panel">
-    <pre class="mermaid">{{ graph_definition }}</pre>
+    <pre class="mermaid">{{ graph_definition | safe }}</pre>
   </div>
 {% endblock %}

@@ -1,0 +1,230 @@
+\begin{mnDefinition}[
+id=metric-space,
+title={Metric space},
+number=1.1,
+tags={topology,metric-spaces,foundations}
+]
+A metric space is a pair $(X,d)$ where $d:X\times X\to \mathbb{R}_{\ge 0}$ is positive, symmetric, and satisfies the triangle inequality.
+\end{mnDefinition}
+
+\begin{mnDefinition}[
+id=open-ball,
+title={Open ball},
+number=1.2,
+tags={metric-spaces,open-sets},
+uses={metric-space}
+]
+For $x\in X$ and $r>0$, the open ball is $B_r(x)=\{y\in X:d(x,y)<r\}$.
+\end{mnDefinition}
+
+\begin{mnDefinition}[
+id=closed-set,
+title={Closed subset},
+number=1.3,
+tags={closed-sets,limits},
+uses={metric-space}
+]
+A subset $F\subseteq X$ is closed if it contains the limit of every convergent sequence with terms in $F$.
+\end{mnDefinition}
+
+\begin{mnDefinition}[
+id=bounded-subset,
+title={Bounded subset of Rn},
+number=1.4,
+tags={boundedness,Rn},
+uses={metric-space,open-ball}
+]
+A subset $A\subseteq \mathbb{R}^n$ is bounded if there is $R>0$ such that $A\subseteq B_R(0)$.
+\end{mnDefinition}
+
+\begin{mnDefinition}[
+id=hausdorff-space,
+title={Hausdorff space},
+number=1.5,
+tags={hausdorff,separation,topology}
+]
+A topological space $X$ is Hausdorff if for every $x\ne y$ there are disjoint open sets $U,V$ with $x\in U$ and $y\in V$.
+\end{mnDefinition}
+
+\begin{mnDefinition}[
+id=compact-space,
+title={Compact space},
+number=1.6,
+tags={topology,compactness,open-covers}
+]
+A topological space $X$ is compact if every open cover of $X$ has a finite subcover.
+\end{mnDefinition}
+
+\begin{mnNotation}[
+id=closed-ball-notation,
+title={Closed ball notation},
+number=1.7,
+tags={notation,metric-spaces},
+uses={metric-space}
+]
+We write $\overline{B}_r(x)=\{y\in X:d(x,y)\le r\}$ for the closed ball of radius $r$ around $x$.
+\end{mnNotation}
+
+\begin{mnExample}[
+id=finite-spaces-compact,
+title={Finite spaces are compact},
+number=2.1,
+tags={examples,compactness},
+uses={compact-space}
+]
+Every finite topological space is compact: choose one open set from the cover for each point.
+\end{mnExample}
+
+\begin{mnExample}[
+id=closed-interval-example,
+title={Closed intervals are closed},
+number=2.2,
+tags={examples,closed-sets,Rn},
+uses={closed-set}
+]
+The interval $[a,b]\subset \mathbb{R}$ is closed because limits preserve the inequalities $a\le x\le b$.
+\end{mnExample}
+
+\begin{mnExample}[
+id=bounded-box-example,
+title={Boxes in Rn are bounded},
+number=2.3,
+tags={examples,boundedness,Rn},
+uses={bounded-subset}
+]
+The box $[a_1,b_1]\times\cdots\times[a_n,b_n]$ is bounded in $\mathbb{R}^n$.
+\end{mnExample}
+
+\begin{mnTheorem}[
+id=compact-hausdorff-closed,
+title={Compact subsets of Hausdorff spaces are closed},
+number=3.1,
+tags={compactness,hausdorff,closed-sets},
+uses={compact-space,hausdorff-space,closed-set}
+]
+If $K$ is compact and $X$ is Hausdorff, then $K$ is closed in $X$.
+\end{mnTheorem}
+
+\begin{mnProof}
+Let $x\notin K$. For each $y\in K$, choose disjoint neighborhoods of $x$ and $y$. Compactness gives finitely many neighborhoods covering $K$, and the corresponding finite intersection around $x$ is open and disjoint from $K$.
+\end{mnProof}
+
+\begin{mnProposition}[
+id=closed-subsets,
+title={Closed subsets of compact spaces are compact},
+number=3.2,
+tags={compactness,closed-sets},
+uses={compact-space,closed-set}
+]
+If $X$ is compact and $F\subseteq X$ is closed, then $F$ is compact.
+\end{mnProposition}
+
+\begin{mnProof}
+Given an open cover of $F$, add the open set $X\setminus F$ to obtain an open cover of $X$. A finite subcover restricts to a finite cover of $F$.
+\end{mnProof}
+
+\begin{mnLemma}[
+id=bolzano-weierstrass,
+title={Bolzano--Weierstrass Theorem},
+number=3.3,
+tags={compactness,sequences,Rn,boundedness},
+uses={bounded-subset}
+]
+Every bounded sequence in $\mathbb{R}^n$ has a convergent subsequence.
+\end{mnLemma}
+
+\begin{mnProof}
+Place the sequence in a bounded box, repeatedly bisect the box, and choose a sub-box containing infinitely many terms. The nested boxes have diameters tending to zero, so the chosen subsequence is Cauchy and converges in $\mathbb{R}^n$.
+\end{mnProof}
+
+\begin{mnLemma}[
+id=closed-bounded-sequentially-compact,
+title={Closed and bounded subsets of Rn are sequentially compact},
+number=3.4,
+tags={compactness,sequences,Rn,closed-sets,boundedness},
+uses={bolzano-weierstrass,closed-set,bounded-subset}
+]
+Every sequence in a closed and bounded subset of $\mathbb{R}^n$ has a subsequence converging to a point of the subset.
+\end{mnLemma}
+
+\begin{mnTheorem}[
+id=heine-borel,
+title={Heine--Borel Theorem},
+number=3.5,
+tags={compactness,Rn,closed,bounded},
+uses={bolzano-weierstrass,closed-subsets,closed-bounded-sequentially-compact}
+]
+A subset $K \subset \mathbb{R}^n$ is compact if and only if it is closed and bounded.
+\end{mnTheorem}
+
+\begin{mnProof}
+Compact subsets of $\mathbb{R}^n$ are closed and bounded. Conversely, closed and bounded subsets are sequentially compact by Bolzano--Weierstrass, and in $\mathbb{R}^n$ sequential compactness implies compactness.
+\end{mnProof}
+
+\begin{mnCorollary}[
+id=extreme-value-theorem,
+title={Extreme value theorem},
+number=3.6,
+tags={compactness,continuous-maps,Rn},
+uses={heine-borel}
+]
+A continuous function $f:K\to \mathbb{R}$ on a compact subset $K\subseteq \mathbb{R}^n$ attains a maximum and a minimum.
+\end{mnCorollary}
+
+\begin{mnExercise}[
+id=closed-complement-exercise,
+title={Closed complements},
+number=4.1,
+tags={exercises,closed-sets,open-sets},
+uses={closed-set,open-ball}
+]
+Show that a subset of a metric space is closed if and only if its complement is open.
+\end{mnExercise}
+
+\begin{mnSolution}
+Use the sequential definition of closedness in one direction, and in the other direction show that a point outside a closed set has a ball disjoint from it.
+\end{mnSolution}
+
+\begin{mnExercise}[
+id=finite-union-compact-exercise,
+title={Finite unions of compact sets},
+number=4.2,
+tags={exercises,compactness},
+uses={compact-space}
+]
+Prove that a finite union of compact subsets is compact.
+\end{mnExercise}
+
+\begin{mnExercise}[
+id=hausdorff-limits-exercise,
+title={Uniqueness of limits},
+number=4.3,
+tags={exercises,hausdorff,limits},
+uses={hausdorff-space}
+]
+Show that a sequence in a Hausdorff space has at most one limit.
+\end{mnExercise}
+
+\begin{mnSolution}
+If a sequence converged to two different points, choose disjoint neighborhoods of those points. Eventually the sequence would have to lie in both neighborhoods, a contradiction.
+\end{mnSolution}
+
+\begin{mnExercise}[
+id=rectangle-compact-exercise,
+title={Compact rectangles},
+number=4.4,
+tags={exercises,compactness,Rn},
+uses={heine-borel,bounded-box-example,closed-interval-example}
+]
+Use Heine--Borel to show that every closed rectangle in $\mathbb{R}^n$ is compact.
+\end{mnExercise}
+
+\begin{mnExercise}[
+id=closed-bounded-not-compact-exercise,
+title={Closed and bounded need not be compact},
+number=4.5,
+tags={exercises,compactness,metric-spaces,boundedness},
+uses={heine-borel,metric-space}
+]
+Give a metric space in which some closed and bounded subset is not compact.
+\end{mnExercise}

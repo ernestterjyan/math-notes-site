@@ -27,6 +27,12 @@
                   <div>{{ item.proof | safe }}</div>
                 </details>
               {% endif %}
+              {% if item.solution %}
+                <details class="solution-toggle">
+                  <summary>Solution</summary>
+                  <div>{{ item.solution | safe }}</div>
+                </details>
+              {% endif %}
               <div class="tag-row">
                 {% for tag in item.tags %}
                   <a class="tag" href="{{ tag | tag_url }}">{{ tag }}</a>

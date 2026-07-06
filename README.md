@@ -6,12 +6,13 @@ The long-term goal is to convert custom semantic LaTeX environments into a clean
 
 ## MVP Goal
 
-This first version does not parse arbitrary LaTeX. It renders a static website from structured JSON mock data.
+This first version does not parse arbitrary LaTeX. It renders a static website from structured JSON mock data or from the project's custom semantic LaTeX environments.
 
-Target command:
+Target commands:
 
 ```bash
 math-notes-site build examples/topology/mock_data.json --out site
+math-notes-site build examples/topology/notes.tex --out site
 ```
 
 The generated site includes:
@@ -35,6 +36,8 @@ pip install -e ".[dev]"
 
 ```bash
 math-notes-site build examples/topology/mock_data.json --out site
+# or
+math-notes-site build examples/topology/notes.tex --out site
 ```
 
 ## Open Locally
@@ -59,4 +62,4 @@ Run tests with:
 pytest
 ```
 
-The LaTeX extractor is intentionally not implemented yet. The current data boundary is `SiteData` JSON.
+The LaTeX extractor is intentionally narrow. It only supports the `mnDefinition`, `mnTheorem`, `mnLemma`, `mnProposition`, `mnCorollary`, `mnProof`, `mnExample`, `mnExercise`, `mnSolution`, and `mnNotation` environments.

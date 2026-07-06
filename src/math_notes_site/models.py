@@ -12,6 +12,7 @@ class NoteItem(BaseModel):
     uses: list[str] = Field(default_factory=list)
     body: str
     proof: str | None = None
+    solution: str | None = None
     source_file: str | None = None
 
 

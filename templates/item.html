@@ -20,6 +20,12 @@
         <div>{{ item.proof | safe }}</div>
       </details>
     {% endif %}
+    {% if item.solution %}
+      <details class="solution-toggle" open>
+        <summary>Solution</summary>
+        <div>{{ item.solution | safe }}</div>
+      </details>
+    {% endif %}
   </article>
 {% endblock %}
 

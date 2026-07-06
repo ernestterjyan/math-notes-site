@@ -9,6 +9,7 @@ from typing import Any
 from importlib import resources
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from .extractor import extract_site_data
 from .graph import build_dependency_graph
 from .models import NoteItem, SiteData
 from .search import build_search_entries
@@ -47,6 +48,7 @@ class SiteRenderer:
         self.env.filters["tag_url"] = tag_url
 
     def render(self, site_data: SiteData, output_dir: Path, source_path: Path | None = None) -> None:
+        self._prepare_output_dir(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "items").mkdir(exist_ok=True)
         (output_dir / "tags").mkdir(exist_ok=True)
@@ -99,6 +101,22 @@ class SiteRenderer:
         template = self.env.get_template(template_name)
         destination.write_text(template.render(**context), encoding="utf-8")
 
+    def _prepare_output_dir(self, output_dir: Path) -> None:
+        generated_dirs = ["items", "tags", "assets"]
+        generated_files = ["index.html", "graph.html", "search.json", "data.json"]
+
+        for name in generated_dirs:
+            path = output_dir / name
+            if path.is_symlink() or path.is_file():
+                path.unlink()
+            elif path.is_dir():
+                shutil.rmtree(path)
+
+        for name in generated_files:
+            path = output_dir / name
+            if path.exists() or path.is_symlink():
+                path.unlink()
+
     def _base_context(
         self,
         site_data: SiteData,
@@ -126,6 +144,16 @@ class SiteRenderer:
                 shutil.copyfile(source_path, destination / asset_name)
 
 
+def load_input_data(path: Path) -> SiteData:
+    suffix = path.suffix.lower()
+    if suffix == ".json":
+        return load_site_data(path)
+    if suffix == ".tex":
+        return extract_site_data(path)
+    raise ValueError("Unsupported input extension. Expected a .json or .tex file.")
+
+
 def build_site(input_path: Path, output_dir: Path) -> None:
-    site_data = load_site_data(input_path)
-    SiteRenderer().render(site_data, output_dir, source_path=input_path)
+    site_data = load_input_data(input_path)
+    source_path = input_path if input_path.suffix.lower() == ".json" else None
+    SiteRenderer().render(site_data, output_dir, source_path=source_path)
