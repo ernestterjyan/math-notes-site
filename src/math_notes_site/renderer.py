@@ -13,6 +13,7 @@ from .diagnostics import ExtractionResult, validate_site_data
 from .extractor import extract_site, extract_site_data
 from .graph import build_dependency_graph
 from .models import NoteItem, SiteData
+from .pdf import PdfAsset, copy_pdf_asset
 from .search import build_search_entries
 
 
@@ -48,7 +49,13 @@ class SiteRenderer:
         self.env.filters["item_url"] = item_url
         self.env.filters["tag_url"] = tag_url
 
-    def render(self, site_data: SiteData, output_dir: Path, source_path: Path | None = None) -> None:
+    def render(
+        self,
+        site_data: SiteData,
+        output_dir: Path,
+        source_path: Path | None = None,
+        pdf_asset: PdfAsset | None = None,
+    ) -> None:
         self._prepare_output_dir(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "items").mkdir(exist_ok=True)
@@ -59,7 +66,8 @@ class SiteRenderer:
         items_by_id = {item.id: item for item in items}
         item_locations = self._item_locations(site_data)
         tags = self._tags_for(items)
-        base_context = self._base_context(site_data, items_by_id, tags)
+        pdf_url = copy_pdf_asset(pdf_asset, output_dir) if pdf_asset is not None else None
+        base_context = self._base_context(site_data, items_by_id, tags, pdf_url)
 
         self._render_template("index.html", output_dir / "index.html", base_context | {"items": items})
 
@@ -133,11 +141,13 @@ class SiteRenderer:
         site_data: SiteData,
         items_by_id: dict[str, NoteItem],
         tags: dict[str, list[NoteItem]],
+        pdf_url: str | None = None,
     ) -> dict[str, Any]:
         return {
             "site": site_data,
             "items_by_id": items_by_id,
             "tag_counts": {tag: len(items) for tag, items in tags.items()},
+            "pdf_url": pdf_url,
         }
 
 
@@ -183,8 +193,8 @@ def load_input_data(path: Path) -> SiteData:
     return load_input_result(path).site_data
 
 
-def build_site(input_path: Path, output_dir: Path) -> list:
+def build_site(input_path: Path, output_dir: Path, pdf_asset: PdfAsset | None = None) -> list:
     result = load_input_result(input_path)
     source_path = input_path if input_path.suffix.lower() == ".json" else None
-    SiteRenderer().render(result.site_data, output_dir, source_path=source_path)
+    SiteRenderer().render(result.site_data, output_dir, source_path=source_path, pdf_asset=pdf_asset)
     return result.diagnostics

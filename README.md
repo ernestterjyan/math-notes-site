@@ -69,6 +69,15 @@ Compile the example PDF with:
 ```bash
 cd examples/topology
 pdflatex notes.tex
+cd ../..
+math-notes-site build examples/topology/notes.tex --out site
+```
+
+When the input is `notes.tex`, the builder automatically links `notes.pdf` if it exists next to the TeX file. The PDF is copied to `site/assets/pdfs/notes.pdf` and linked from the generated pages. You can also pass a PDF explicitly, or disable PDF handling:
+
+```bash
+math-notes-site build examples/topology/notes.tex --out site --pdf examples/topology/notes.pdf
+math-notes-site build examples/topology/notes.tex --out site --no-pdf
 ```
 
 ## Open Locally

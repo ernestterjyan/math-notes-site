@@ -28,6 +28,9 @@
         <a href="{{ nav_prefix | default('') }}index.html">Notes</a>
         <a href="{{ nav_prefix | default('') }}tags/index.html">Tags</a>
         <a href="{{ nav_prefix | default('') }}graph.html">Graph</a>
+        {% if pdf_url %}
+          <a class="pdf-button" href="{{ nav_prefix | default('') }}{{ pdf_url }}">PDF</a>
+        {% endif %}
       </nav>
     </header>
 

@@ -5,8 +5,15 @@
 {% block content %}
   {% for course in site.courses %}
     <header class="page-title">
-      <h1>{{ course.title }}</h1>
-      <p>{{ items | length }} notes across {{ course.chapters | length }} chapters.</p>
+      <div class="title-row">
+        <div>
+          <h1>{{ course.title }}</h1>
+          <p>{{ items | length }} notes across {{ course.chapters | length }} chapters.</p>
+        </div>
+        {% if pdf_url %}
+          <a class="pdf-button primary" href="{{ pdf_url }}">Open PDF</a>
+        {% endif %}
+      </div>
     </header>
 
     {% for chapter in course.chapters %}

@@ -23,7 +23,12 @@
         {% if item.number %}<span class="item-number">{{ item.number }}</span>{% endif %}
         {% if item.source_file %}<span class="source-file">{{ item.source_file }}</span>{% endif %}
       </div>
-      <h1>{{ item.title }}</h1>
+      <div class="title-row">
+        <h1>{{ item.title }}</h1>
+        {% if pdf_url %}
+          <a class="pdf-button primary" href="../{{ pdf_url }}">Open PDF</a>
+        {% endif %}
+      </div>
       {% if item.tags %}
         <div class="tag-row">
           {% for tag in item.tags %}
