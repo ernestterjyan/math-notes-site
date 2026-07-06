@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{../../../latex/mathnotessite}
+\begin{document}
+\mnCourse{id=dynamical-systems,title={Dynamical Systems}}
+\mnChapter{id=flows,number=1,title={Flows}}
+\mnSection{id=stability,number=1.1,title={Stability}}
+\begin{mnDefinition}[id=dynamics-flow,title={Flow},tags={dynamical-systems,flows}]
+A flow on a space $X$ is a family of maps $\varphi_t:X\to X$ satisfying $\varphi_0=\mathrm{id}$ and $\varphi_{t+s}=\varphi_t\circ\varphi_s$.
+\end{mnDefinition}
+\begin{mnTheorem}[id=dynamics-fixed-stability,title={Linear stability criterion},tags={dynamical-systems,stability},uses={dynamics-flow}]
+For a hyperbolic fixed point, the signs of the real parts of eigenvalues determine linear stability.
+\end{mnTheorem}
+\begin{mnExercise}[id=dynamics-flow-exercise,title={Verify the flow law},tags={exercises,flows},uses={dynamics-flow}]
+Verify the flow law for the solution maps of $x'=ax$ on $\mathbb{R}$.
+\end{mnExercise}
+\end{document}

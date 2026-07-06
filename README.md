@@ -13,6 +13,7 @@ Target commands:
 ```bash
 math-notes-site build examples/topology/mock_data.json --out site
 math-notes-site build examples/topology/notes.tex --out site
+math-notes-site build examples/courses --out site
 ```
 
 The generated site includes:
@@ -39,7 +40,11 @@ pip install -e ".[dev]"
 math-notes-site build examples/topology/mock_data.json --out site
 # or
 math-notes-site build examples/topology/notes.tex --out site
+# or build multiple courses from a directory
+math-notes-site build examples/courses --out site
 ```
+
+For directory builds, `math-notes-site` recursively discovers `.tex` files, extracts each course, merges courses with the same `\mnCourse` id, and generates one global site with shared search, tags, dependency graph, and collection pages. If a TeX file has no `\mnCourse`, the course id and title are inferred from its parent folder name.
 
 ## LaTeX Package
 
@@ -74,7 +79,7 @@ cd ../..
 math-notes-site build examples/topology/notes.tex --out site
 ```
 
-When the input is `notes.tex`, the builder automatically links `notes.pdf` if it exists next to the TeX file. The PDF is copied to `site/assets/pdfs/notes.pdf` and linked from the generated pages. You can also pass a PDF explicitly, or disable PDF handling:
+When the input is `notes.tex`, the builder automatically links `notes.pdf` if it exists next to the TeX file. The PDF is copied to `site/assets/pdfs/notes.pdf` and linked from the generated pages. For directory builds, PDFs are detected next to each discovered TeX file and copied under `site/assets/pdfs/<course-id>/`. You can also pass a PDF explicitly, or disable PDF handling:
 
 ```bash
 math-notes-site build examples/topology/notes.tex --out site --pdf examples/topology/notes.pdf

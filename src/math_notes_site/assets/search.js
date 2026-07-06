@@ -44,6 +44,7 @@
           <a class="search-result" href="${prefix}${escapeHtml(entry.url)}">
             <strong>${escapeHtml(entry.title)}</strong>
             <em>${escapeHtml(entry.type)}</em>
+            <p>${escapeHtml(entry.course || "")} · ${escapeHtml(entry.section || "")}</p>
             <p>${escapeHtml(entry.text)}</p>
             <div>${tags}</div>
           </a>
@@ -60,7 +61,7 @@
     }
 
     const matches = entries.filter((entry) => {
-      const haystack = [entry.title, entry.type, entry.text, entry.tags.join(" ")]
+      const haystack = [entry.title, entry.type, entry.text, entry.course || "", entry.section || "", entry.tags.join(" ")]
         .join(" ")
         .toLowerCase();
       return haystack.includes(query);

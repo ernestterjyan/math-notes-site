@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{../../../latex/mathnotessite}
+\begin{document}
+\mnCourse{id=complex-analysis,title={Complex Analysis}}
+\mnChapter{id=holomorphic-functions,number=1,title={Holomorphic Functions}}
+\mnSection{id=complex-derivatives,number=1.1,title={Complex Derivatives}}
+\begin{mnDefinition}[id=complex-holomorphic,title={Holomorphic function},tags={complex-analysis,holomorphic}]
+A function is holomorphic on an open set if it is complex differentiable at every point of the set.
+\end{mnDefinition}
+\begin{mnTheorem}[id=complex-cauchy-riemann,title={Cauchy--Riemann equations},tags={complex-analysis,holomorphic},uses={complex-holomorphic}]
+A real differentiable complex-valued function is holomorphic only if its real and imaginary parts satisfy the Cauchy--Riemann equations.
+\end{mnTheorem}
+\begin{mnExercise}[id=complex-polynomial-exercise,title={Polynomials are holomorphic},tags={exercises,holomorphic},uses={complex-holomorphic}]
+Prove that every complex polynomial is holomorphic on $\mathbb{C}$.
+\end{mnExercise}
+\end{document}

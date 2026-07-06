@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{../../../latex/mathnotessite}
+\begin{document}
+\mnCourse{id=topology,title={Topology}}
+\mnChapter{id=topology-spaces,number=1,title={Topological Spaces}}
+\mnSection{id=topology-compactness,number=1.1,title={Compactness}}
+\begin{mnDefinition}[id=topology-compact-space,title={Compact space},tags={topology,compactness}]
+A space is compact if every open cover has a finite subcover.
+\end{mnDefinition}
+\begin{mnTheorem}[id=topology-closed-compact,title={Closed subsets of compact spaces},tags={compactness,closed-sets},uses={topology-compact-space}]
+A closed subset of a compact space is compact.
+\end{mnTheorem}
+\begin{mnExercise}[id=topology-compact-exercise,title={Finite unions},tags={exercises,compactness},uses={topology-compact-space}]
+Show that a finite union of compact subsets is compact.
+\end{mnExercise}
+\end{document}

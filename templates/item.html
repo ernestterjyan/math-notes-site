@@ -25,8 +25,8 @@
       </div>
       <div class="title-row">
         <h1>{{ item.title }}</h1>
-        {% if pdf_url %}
-          <a class="pdf-button primary" href="../{{ pdf_url }}">Open PDF</a>
+        {% if item_pdf_url %}
+          <a class="pdf-button primary" href="../{{ item_pdf_url }}">Open PDF</a>
         {% endif %}
       </div>
       {% if item.tags %}

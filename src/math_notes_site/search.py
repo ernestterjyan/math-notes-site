@@ -18,6 +18,8 @@ class SearchEntry:
     tags: list[str]
     url: str
     text: str
+    course: str
+    section: str
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -27,6 +29,8 @@ class SearchEntry:
             "tags": self.tags,
             "url": self.url,
             "text": self.text,
+            "course": self.course,
+            "section": self.section,
         }
 
 
@@ -43,14 +47,21 @@ def excerpt_for(item: NoteItem, limit: int = 220) -> str:
 
 
 def build_search_entries(site_data: SiteData) -> list[dict[str, object]]:
-    return [
-        SearchEntry(
-            id=item.id,
-            title=item.title,
-            type=item.type,
-            tags=item.tags,
-            url=f"items/{item.id}.html",
-            text=excerpt_for(item),
-        ).to_dict()
-        for item in site_data.all_items()
-    ]
+    entries: list[dict[str, object]] = []
+    for course in site_data.courses:
+        for chapter in course.chapters:
+            for section in chapter.sections:
+                for item in section.items:
+                    entries.append(
+                        SearchEntry(
+                            id=item.id,
+                            title=item.title,
+                            type=item.type,
+                            tags=item.tags,
+                            url=f"items/{item.id}.html",
+                            text=excerpt_for(item),
+                            course=course.title,
+                            section=section.title,
+                        ).to_dict()
+                    )
+    return entries

@@ -1,252 +1,119 @@
 [
   {
-    "id": "metric-space",
-    "title": "Metric space",
+    "id": "complex-holomorphic",
+    "title": "Holomorphic function",
     "type": "definition",
     "tags": [
-      "topology",
-      "metric-spaces",
-      "foundations"
+      "complex-analysis",
+      "holomorphic"
     ],
-    "url": "items/metric-space.html",
-    "text": "A metric space is a pair $(X,d)$ where $d:X\\times X\\to \\mathbb{R}_{\\ge 0}$ is positive, symmetric, and satisfies the triangle inequality."
+    "url": "items/complex-holomorphic.html",
+    "text": "A function is holomorphic on an open set if it is complex differentiable at every point of the set.",
+    "course": "Complex Analysis",
+    "section": "Complex Derivatives"
   },
   {
-    "id": "open-ball",
-    "title": "Open ball",
+    "id": "complex-cauchy-riemann",
+    "title": "Cauchy--Riemann equations",
+    "type": "theorem",
+    "tags": [
+      "complex-analysis",
+      "holomorphic"
+    ],
+    "url": "items/complex-cauchy-riemann.html",
+    "text": "A real differentiable complex-valued function is holomorphic only if its real and imaginary parts satisfy the Cauchy--Riemann equations.",
+    "course": "Complex Analysis",
+    "section": "Complex Derivatives"
+  },
+  {
+    "id": "complex-polynomial-exercise",
+    "title": "Polynomials are holomorphic",
+    "type": "exercise",
+    "tags": [
+      "exercises",
+      "holomorphic"
+    ],
+    "url": "items/complex-polynomial-exercise.html",
+    "text": "Prove that every complex polynomial is holomorphic on $\\mathbb{C}$.",
+    "course": "Complex Analysis",
+    "section": "Complex Derivatives"
+  },
+  {
+    "id": "dynamics-flow",
+    "title": "Flow",
     "type": "definition",
     "tags": [
-      "metric-spaces",
-      "open-sets"
+      "dynamical-systems",
+      "flows"
     ],
-    "url": "items/open-ball.html",
-    "text": "For $x\\in X$ and $r&gt;0$, the open ball is $B_r(x)=\\{y\\in X:d(x,y)&lt;r\\}$."
+    "url": "items/dynamics-flow.html",
+    "text": "A flow on a space $X$ is a family of maps $\\varphi_t:X\\to X$ satisfying $\\varphi_0=\\mathrm{id}$ and $\\varphi_{t+s}=\\varphi_t\\circ\\varphi_s$.",
+    "course": "Dynamical Systems",
+    "section": "Stability"
   },
   {
-    "id": "closed-set",
-    "title": "Closed subset",
-    "type": "definition",
+    "id": "dynamics-fixed-stability",
+    "title": "Linear stability criterion",
+    "type": "theorem",
     "tags": [
-      "closed-sets",
-      "limits"
+      "dynamical-systems",
+      "stability"
     ],
-    "url": "items/closed-set.html",
-    "text": "A subset $F\\subseteq X$ is closed if it contains the limit of every convergent sequence with terms in $F$."
+    "url": "items/dynamics-fixed-stability.html",
+    "text": "For a hyperbolic fixed point, the signs of the real parts of eigenvalues determine linear stability.",
+    "course": "Dynamical Systems",
+    "section": "Stability"
   },
   {
-    "id": "bounded-subset",
-    "title": "Bounded subset of Rn",
-    "type": "definition",
+    "id": "dynamics-flow-exercise",
+    "title": "Verify the flow law",
+    "type": "exercise",
     "tags": [
-      "boundedness",
-      "Rn"
+      "exercises",
+      "flows"
     ],
-    "url": "items/bounded-subset.html",
-    "text": "A subset $A\\subseteq \\mathbb{R}^n$ is bounded if there is $R&gt;0$ such that $A\\subseteq B_R(0)$."
+    "url": "items/dynamics-flow-exercise.html",
+    "text": "Verify the flow law for the solution maps of $x&#x27;=ax$ on $\\mathbb{R}$.",
+    "course": "Dynamical Systems",
+    "section": "Stability"
   },
   {
-    "id": "hausdorff-space",
-    "title": "Hausdorff space",
-    "type": "definition",
-    "tags": [
-      "hausdorff",
-      "separation",
-      "topology"
-    ],
-    "url": "items/hausdorff-space.html",
-    "text": "A topological space $X$ is Hausdorff if for every $x\\ne y$ there are disjoint open sets $U,V$ with $x\\in U$ and $y\\in V$."
-  },
-  {
-    "id": "compact-space",
+    "id": "topology-compact-space",
     "title": "Compact space",
     "type": "definition",
     "tags": [
       "topology",
-      "compactness",
-      "open-covers"
-    ],
-    "url": "items/compact-space.html",
-    "text": "A topological space $X$ is compact if every open cover of $X$ has a finite subcover."
-  },
-  {
-    "id": "closed-ball-notation",
-    "title": "Closed ball notation",
-    "type": "notation",
-    "tags": [
-      "notation",
-      "metric-spaces"
-    ],
-    "url": "items/closed-ball-notation.html",
-    "text": "We write $\\overline{B}_r(x)=\\{y\\in X:d(x,y)\\le r\\}$ for the closed ball of radius $r$ around $x$."
-  },
-  {
-    "id": "finite-spaces-compact",
-    "title": "Finite spaces are compact",
-    "type": "example",
-    "tags": [
-      "examples",
       "compactness"
     ],
-    "url": "items/finite-spaces-compact.html",
-    "text": "Every finite topological space is compact: choose one open set from the cover for each point."
+    "url": "items/topology-compact-space.html",
+    "text": "A space is compact if every open cover has a finite subcover.",
+    "course": "Topology",
+    "section": "Compactness"
   },
   {
-    "id": "closed-interval-example",
-    "title": "Closed intervals are closed",
-    "type": "example",
-    "tags": [
-      "examples",
-      "closed-sets",
-      "Rn"
-    ],
-    "url": "items/closed-interval-example.html",
-    "text": "The interval $[a,b]\\subset \\mathbb{R}$ is closed because limits preserve the inequalities $a\\le x\\le b$."
-  },
-  {
-    "id": "bounded-box-example",
-    "title": "Boxes in Rn are bounded",
-    "type": "example",
-    "tags": [
-      "examples",
-      "boundedness",
-      "Rn"
-    ],
-    "url": "items/bounded-box-example.html",
-    "text": "The box $[a_1,b_1]\\times\\cdots\\times[a_n,b_n]$ is bounded in $\\mathbb{R}^n$."
-  },
-  {
-    "id": "compact-hausdorff-closed",
-    "title": "Compact subsets of Hausdorff spaces are closed",
+    "id": "topology-closed-compact",
+    "title": "Closed subsets of compact spaces",
     "type": "theorem",
-    "tags": [
-      "compactness",
-      "hausdorff",
-      "closed-sets"
-    ],
-    "url": "items/compact-hausdorff-closed.html",
-    "text": "If $K$ is compact and $X$ is Hausdorff, then $K$ is closed in $X$. Let $x\\notin K$. For each $y\\in K$, choose disjoint neighborhoods of $x$ and $y$. Compactness gives finitely many neighborhoods covering $K$, and the co..."
-  },
-  {
-    "id": "closed-subsets",
-    "title": "Closed subsets of compact spaces are compact",
-    "type": "proposition",
     "tags": [
       "compactness",
       "closed-sets"
     ],
-    "url": "items/closed-subsets.html",
-    "text": "If $X$ is compact and $F\\subseteq X$ is closed, then $F$ is compact. Given an open cover of $F$, add the open set $X\\setminus F$ to obtain an open cover of $X$. A finite subcover restricts to a finite cover of $F$."
+    "url": "items/topology-closed-compact.html",
+    "text": "A closed subset of a compact space is compact.",
+    "course": "Topology",
+    "section": "Compactness"
   },
   {
-    "id": "bolzano-weierstrass",
-    "title": "Bolzano--Weierstrass Theorem",
-    "type": "lemma",
-    "tags": [
-      "compactness",
-      "sequences",
-      "Rn",
-      "boundedness"
-    ],
-    "url": "items/bolzano-weierstrass.html",
-    "text": "Every bounded sequence in $\\mathbb{R}^n$ has a convergent subsequence. Place the sequence in a bounded box, repeatedly bisect the box, and choose a sub-box containing infinitely many terms. The nested boxes have diamete..."
-  },
-  {
-    "id": "closed-bounded-sequentially-compact",
-    "title": "Closed and bounded subsets of Rn are sequentially compact",
-    "type": "lemma",
-    "tags": [
-      "compactness",
-      "sequences",
-      "Rn",
-      "closed-sets",
-      "boundedness"
-    ],
-    "url": "items/closed-bounded-sequentially-compact.html",
-    "text": "Every sequence in a closed and bounded subset of $\\mathbb{R}^n$ has a subsequence converging to a point of the subset."
-  },
-  {
-    "id": "heine-borel",
-    "title": "Heine--Borel Theorem",
-    "type": "theorem",
-    "tags": [
-      "compactness",
-      "Rn",
-      "closed",
-      "bounded"
-    ],
-    "url": "items/heine-borel.html",
-    "text": "A subset $K \\subset \\mathbb{R}^n$ is compact if and only if it is closed and bounded. Compact subsets of $\\mathbb{R}^n$ are closed and bounded. Conversely, closed and bounded subsets are sequentially compact by Bolzano-..."
-  },
-  {
-    "id": "extreme-value-theorem",
-    "title": "Extreme value theorem",
-    "type": "corollary",
-    "tags": [
-      "compactness",
-      "continuous-maps",
-      "Rn"
-    ],
-    "url": "items/extreme-value-theorem.html",
-    "text": "A continuous function $f:K\\to \\mathbb{R}$ on a compact subset $K\\subseteq \\mathbb{R}^n$ attains a maximum and a minimum."
-  },
-  {
-    "id": "closed-complement-exercise",
-    "title": "Closed complements",
-    "type": "exercise",
-    "tags": [
-      "exercises",
-      "closed-sets",
-      "open-sets"
-    ],
-    "url": "items/closed-complement-exercise.html",
-    "text": "Show that a subset of a metric space is closed if and only if its complement is open. Use the sequential definition of closedness in one direction, and in the other direction show that a point outside a closed set has a..."
-  },
-  {
-    "id": "finite-union-compact-exercise",
-    "title": "Finite unions of compact sets",
+    "id": "topology-compact-exercise",
+    "title": "Finite unions",
     "type": "exercise",
     "tags": [
       "exercises",
       "compactness"
     ],
-    "url": "items/finite-union-compact-exercise.html",
-    "text": "Prove that a finite union of compact subsets is compact."
-  },
-  {
-    "id": "hausdorff-limits-exercise",
-    "title": "Uniqueness of limits",
-    "type": "exercise",
-    "tags": [
-      "exercises",
-      "hausdorff",
-      "limits"
-    ],
-    "url": "items/hausdorff-limits-exercise.html",
-    "text": "Show that a sequence in a Hausdorff space has at most one limit. If a sequence converged to two different points, choose disjoint neighborhoods of those points. Eventually the sequence would have to lie in both neighbor..."
-  },
-  {
-    "id": "rectangle-compact-exercise",
-    "title": "Compact rectangles",
-    "type": "exercise",
-    "tags": [
-      "exercises",
-      "compactness",
-      "Rn"
-    ],
-    "url": "items/rectangle-compact-exercise.html",
-    "text": "Use Heine--Borel to show that every closed rectangle in $\\mathbb{R}^n$ is compact."
-  },
-  {
-    "id": "closed-bounded-not-compact-exercise",
-    "title": "Closed and bounded need not be compact",
-    "type": "exercise",
-    "tags": [
-      "exercises",
-      "compactness",
-      "metric-spaces",
-      "boundedness"
-    ],
-    "url": "items/closed-bounded-not-compact-exercise.html",
-    "text": "Give a metric space in which some closed and bounded subset is not compact."
+    "url": "items/topology-compact-exercise.html",
+    "text": "Show that a finite union of compact subsets is compact.",
+    "course": "Topology",
+    "section": "Compactness"
   }
 ]

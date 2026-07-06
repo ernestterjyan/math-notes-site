@@ -80,16 +80,16 @@ def extract_site_data(path: Path) -> SiteData:
     return extract_site(path).site_data
 
 
-def extract_site(path: Path) -> ExtractionResult:
+def extract_site(path: Path, validate: bool = True) -> ExtractionResult:
     source = path.read_text(encoding="utf-8")
-    return extract_structured_site(source, source_file=str(path))
+    return extract_structured_site(source, source_file=str(path), validate=validate)
 
 
 def extract_structured_site_data(source: str, source_file: str | None = None) -> SiteData:
     return extract_structured_site(source, source_file=source_file).site_data
 
 
-def extract_structured_site(source: str, source_file: str | None = None) -> ExtractionResult:
+def extract_structured_site(source: str, source_file: str | None = None, validate: bool = True) -> ExtractionResult:
     courses: list[Course] = []
     current_course: Course | None = None
     current_chapter: Chapter | None = None
@@ -221,7 +221,9 @@ def extract_structured_site(source: str, source_file: str | None = None) -> Extr
     else:
         site_data = SiteData(courses=courses)
 
-    diagnostics = [*state.diagnostics, *validate_site_data(site_data, source_file=source_file)]
+    diagnostics = list(state.diagnostics)
+    if validate:
+        diagnostics.extend(validate_site_data(site_data, source_file=source_file))
     return ExtractionResult(site_data=site_data, diagnostics=diagnostics)
 
 

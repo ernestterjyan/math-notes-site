@@ -10,8 +10,9 @@
           <h1>{{ course.title }}</h1>
           <p>{{ items | length }} notes across {{ course.chapters | length }} chapters.</p>
         </div>
-        {% if pdf_url %}
-          <a class="pdf-button primary" href="{{ pdf_url }}">Open PDF</a>
+        {% set course_pdf_url = course_pdf_urls.get(course.id, pdf_url) %}
+        {% if course_pdf_url %}
+          <a class="pdf-button primary" href="{{ course_pdf_url }}">Open PDF</a>
         {% endif %}
       </div>
     </header>

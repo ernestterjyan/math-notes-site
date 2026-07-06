@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -10,12 +11,11 @@ from importlib import resources
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .diagnostics import ExtractionResult, validate_site_data
-from .extractor import extract_site, extract_site_data
+from .extractor import extract_site
 from .graph import build_dependency_graph
-from .models import NoteItem, SiteData
-from .pdf import PdfAsset, copy_pdf_asset
+from .models import Chapter, Course, NoteItem, Section, SiteData
+from .pdf import PdfAsset, copy_pdf_assets
 from .search import build_search_entries
-
 
 
 COLLECTIONS: dict[str, dict[str, object]] = {
@@ -89,6 +89,7 @@ class SiteRenderer:
         output_dir: Path,
         source_path: Path | None = None,
         pdf_asset: PdfAsset | None = None,
+        pdf_assets: list[PdfAsset] | None = None,
     ) -> None:
         self._prepare_output_dir(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -102,8 +103,11 @@ class SiteRenderer:
         items_by_id = {item.id: item for item in items}
         item_locations = self._item_locations(site_data)
         tags = self._tags_for(items)
-        pdf_url = copy_pdf_asset(pdf_asset, output_dir) if pdf_asset is not None else None
-        base_context = self._base_context(site_data, items_by_id, tags, pdf_url)
+        all_pdf_assets = list(pdf_assets or [])
+        if pdf_asset is not None:
+            all_pdf_assets.append(pdf_asset)
+        pdf_url, course_pdf_urls = copy_pdf_assets(all_pdf_assets, output_dir)
+        base_context = self._base_context(site_data, items_by_id, tags, pdf_url, course_pdf_urls)
 
         self._render_template("index.html", output_dir / "index.html", base_context | {"items": items})
 
@@ -122,6 +126,7 @@ class SiteRenderer:
                     "used_by": used_by,
                     "location": location,
                     "section_items": section_items,
+                    "item_pdf_url": course_pdf_urls.get(location["course"].id, pdf_url),
                 },
             )
 
@@ -180,14 +185,15 @@ class SiteRenderer:
         items_by_id: dict[str, NoteItem],
         tags: dict[str, list[NoteItem]],
         pdf_url: str | None = None,
+        course_pdf_urls: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         return {
             "site": site_data,
             "items_by_id": items_by_id,
             "tag_counts": {tag: len(items) for tag, items in tags.items()},
             "pdf_url": pdf_url,
+            "course_pdf_urls": course_pdf_urls or {},
         }
-
 
 
     def _render_collections(self, site_data: SiteData, output_dir: Path, base_context: dict[str, Any]) -> None:
@@ -262,21 +268,101 @@ class SiteRenderer:
 
 
 def load_input_result(path: Path) -> ExtractionResult:
+    if path.is_dir():
+        return load_directory_result(path)
+
     suffix = path.suffix.lower()
     if suffix == ".json":
         site_data = load_site_data(path)
         return ExtractionResult(site_data=site_data, diagnostics=validate_site_data(site_data, source_file=str(path)))
     if suffix == ".tex":
         return extract_site(path)
-    raise ValueError("Unsupported input extension. Expected a .json or .tex file.")
+    raise ValueError("Unsupported input extension. Expected a .json file, .tex file, or directory.")
+
+
+def discover_tex_files(path: Path) -> list[Path]:
+    return sorted(candidate for candidate in path.rglob("*.tex") if candidate.is_file())
+
+
+def load_directory_result(path: Path) -> ExtractionResult:
+    tex_files = discover_tex_files(path)
+    if not tex_files:
+        raise ValueError(f"Directory `{path}` does not contain any .tex files.")
+
+    merged_courses: dict[str, Course] = {}
+    diagnostics = []
+    for tex_file in tex_files:
+        result = extract_site(tex_file, validate=False)
+        diagnostics.extend(result.diagnostics)
+        if not _has_course_command(tex_file):
+            _infer_default_course(result.site_data, tex_file.parent)
+        for course in result.site_data.courses:
+            _merge_course(merged_courses, course)
+
+    site_data = SiteData(courses=list(merged_courses.values()))
+    diagnostics.extend(validate_site_data(site_data))
+    return ExtractionResult(site_data=site_data, diagnostics=diagnostics)
+
+
+def _has_course_command(path: Path) -> bool:
+    return bool(re.search(r"\\mnCourse\s*\{", path.read_text(encoding="utf-8")))
+
+
+def _infer_default_course(site_data: SiteData, directory: Path) -> None:
+    inferred_id = _slug(directory.name)
+    inferred_title = directory.name.replace("-", " ").replace("_", " ").title()
+    for course in site_data.courses:
+        if course.id == "default" and course.title == "Notes":
+            course.id = inferred_id
+            course.title = inferred_title
+
+
+def _merge_course(merged_courses: dict[str, Course], incoming: Course) -> None:
+    existing = merged_courses.get(incoming.id)
+    if existing is None:
+        merged_courses[incoming.id] = incoming
+        return
+
+    chapters_by_id = {chapter.id: chapter for chapter in existing.chapters}
+    for incoming_chapter in incoming.chapters:
+        existing_chapter = chapters_by_id.get(incoming_chapter.id)
+        if existing_chapter is None:
+            existing.chapters.append(incoming_chapter)
+            chapters_by_id[incoming_chapter.id] = incoming_chapter
+            continue
+
+        sections_by_id = {section.id: section for section in existing_chapter.sections}
+        for incoming_section in incoming_chapter.sections:
+            existing_section = sections_by_id.get(incoming_section.id)
+            if existing_section is None:
+                existing_chapter.sections.append(incoming_section)
+                sections_by_id[incoming_section.id] = incoming_section
+            else:
+                existing_section.items.extend(incoming_section.items)
+
+
+def _slug(value: str) -> str:
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", value.lower()).strip("-")
+    return re.sub(r"-+", "-", slug) or "course"
 
 
 def load_input_data(path: Path) -> SiteData:
     return load_input_result(path).site_data
 
 
-def build_site(input_path: Path, output_dir: Path, pdf_asset: PdfAsset | None = None) -> list:
+def build_site(
+    input_path: Path,
+    output_dir: Path,
+    pdf_asset: PdfAsset | None = None,
+    pdf_assets: list[PdfAsset] | None = None,
+) -> list:
     result = load_input_result(input_path)
-    source_path = input_path if input_path.suffix.lower() == ".json" else None
-    SiteRenderer().render(result.site_data, output_dir, source_path=source_path, pdf_asset=pdf_asset)
+    source_path = input_path if input_path.is_file() and input_path.suffix.lower() == ".json" else None
+    SiteRenderer().render(
+        result.site_data,
+        output_dir,
+        source_path=source_path,
+        pdf_asset=pdf_asset,
+        pdf_assets=pdf_assets,
+    )
     return result.diagnostics

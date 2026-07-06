@@ -8,7 +8,7 @@ from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from .diagnostics import Diagnostic, diagnostics_to_jsonable, has_blocking_diagnostics
-from .pdf import detect_pdf
+from .pdf import detect_pdf_assets
 from .renderer import SiteRenderer, load_input_result
 
 app = typer.Typer(help="Build a static website from mathematical notes data.", no_args_is_help=True)
@@ -22,7 +22,7 @@ def main() -> None:
 
 @app.command()
 def build(
-    input_path: Path = typer.Argument(..., exists=True, readable=True, dir_okay=False, help="Input SiteData JSON or semantic LaTeX file."),
+    input_path: Path = typer.Argument(..., exists=True, readable=True, dir_okay=True, help="Input SiteData JSON file, semantic LaTeX file, or directory."),
     out: Path = typer.Option(Path("site"), "--out", "-o", help="Output directory for the generated site."),
     strict: bool = typer.Option(False, "--strict", help="Treat warnings as build-blocking diagnostics."),
     allow_errors: bool = typer.Option(False, "--allow-errors", help="Build even when error diagnostics are present."),
@@ -33,7 +33,7 @@ def build(
     """Build a static notes website."""
     try:
         result = load_input_result(input_path)
-        pdf_asset = detect_pdf(input_path, manual_pdf=pdf, no_pdf=no_pdf)
+        pdf_assets = detect_pdf_assets(input_path, result.site_data, manual_pdf=pdf, no_pdf=no_pdf)
     except ValueError as exc:
         raise typer.BadParameter(str(exc), param_hint="INPUT_PATH") from exc
 
@@ -55,8 +55,8 @@ def build(
         transient=True,
     ) as progress:
         progress.add_task("Rendering static site", total=None)
-        source_path = input_path if input_path.suffix.lower() == ".json" else None
-        SiteRenderer().render(result.site_data, out, source_path=source_path, pdf_asset=pdf_asset)
+        source_path = input_path if input_path.is_file() and input_path.suffix.lower() == ".json" else None
+        SiteRenderer().render(result.site_data, out, source_path=source_path, pdf_assets=pdf_assets)
 
     console.print(f"[green]Built site[/green] at [bold]{out}[/bold]")
 
