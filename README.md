@@ -1,94 +1,47 @@
 # math-notes-site
 
-`math-notes-site` is a static site generator for mathematical lecture notes written in LaTeX.
+`math-notes-site` is a static site generator for mathematical lecture notes written with small semantic LaTeX environments.
 
-The long-term goal is to convert custom semantic LaTeX environments into a clean, searchable website with theorem pages, definitions, proofs, tags, dependency graphs, notation tables, exercises, and PDF links.
+It lets the same source notes compile as a normal PDF and build into a clean website with theorem pages, definitions, exercises, tags, search, and dependency graphs. The project is intentionally narrow today: it does not try to parse arbitrary LaTeX. It extracts only the custom `mn...` commands and environments defined by this repository.
 
-## MVP Goal
+## Why This Exists
 
-This first version does not parse arbitrary LaTeX. It renders a static website from structured JSON mock data or from the project's custom semantic LaTeX environments.
+Mathematical lecture notes usually contain more structure than a PDF can expose: theorems depend on earlier definitions, exercises belong to sections, notation should be easy to find, and search should understand titles and tags. `math-notes-site` keeps authors in LaTeX while making that structure available on the web.
 
-Target commands:
+## Current MVP Features
 
-```bash
-math-notes-site build examples/topology/mock_data.json --out site
-math-notes-site build examples/topology/notes.tex --out site
-math-notes-site build examples/courses --out site
-```
-
-The generated site includes:
-
-- `index.html`
-- item pages under `items/`
-- collection pages for theorems, definitions, exercises, examples, and notation
-- tag index and tag pages under `tags/`
-- `graph.html` with a Mermaid dependency graph
-- `search.json` and a small browser search script
-- copied static assets
+- Build from semantic `.tex` files, structured JSON files, or directories of courses.
+- Course -> Chapter -> Section -> NoteItem data model.
+- Theorem, definition, example, exercise, notation, proof, and solution extraction.
+- Multi-course static sites with global search, tags, collection pages, and dependency graph.
+- Rich diagnostics for duplicate ids, missing titles, broken dependencies, unsupported environments, and metadata errors.
+- PDF integration when a compiled PDF exists next to the `.tex` file.
+- Plain static output: HTML, CSS, JavaScript, MathJax, and Mermaid. No server or frontend framework.
+- A small LaTeX package, `latex/mathnotessite.sty`, so semantic notes still compile with LaTeX.
 
 ## Installation
 
-Install the project in editable mode with development dependencies:
+Install in editable mode with development dependencies:
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-## Build The Example Site
+This installs the CLI command:
 
 ```bash
-math-notes-site build examples/topology/mock_data.json --out site
-# or
-math-notes-site build examples/topology/notes.tex --out site
-# or build multiple courses from a directory
-math-notes-site build examples/courses --out site
+math-notes-site --help
 ```
 
-For directory builds, `math-notes-site` recursively discovers `.tex` files, extracts each course, merges courses with the same `\mnCourse` id, and generates one global site with shared search, tags, dependency graph, and collection pages. If a TeX file has no `\mnCourse`, the course id and title are inferred from its parent folder name.
+## Quickstart: One TeX File
 
-## LaTeX Package
-
-The repository includes `latex/mathnotessite.sty`, which defines the same semantic commands and environments used by the extractor. This lets a notes file compile as a normal PDF and also build as a website.
-
-Use it from a `.tex` file like this:
-
-```tex
-\documentclass{article}
-\usepackage{../../latex/mathnotessite}
-
-\begin{document}
-\mnCourse{id=topology,title={Topology}}
-
-\begin{mnTheorem}[
-id=heine-borel,
-title={Heine--Borel Theorem},
-tags={compactness,Rn,closed,bounded},
-uses={bolzano-weierstrass}
-]
-A subset $K \subset \mathbb{R}^n$ is compact iff it is closed and bounded.
-\end{mnTheorem}
-\end{document}
-```
-
-Compile the example PDF with:
+Build the topology example:
 
 ```bash
-cd examples/topology
-pdflatex notes.tex
-cd ../..
 math-notes-site build examples/topology/notes.tex --out site
 ```
 
-When the input is `notes.tex`, the builder automatically links `notes.pdf` if it exists next to the TeX file. The PDF is copied to `site/assets/pdfs/notes.pdf` and linked from the generated pages. For directory builds, PDFs are detected next to each discovered TeX file and copied under `site/assets/pdfs/<course-id>/`. You can also pass a PDF explicitly, or disable PDF handling:
-
-```bash
-math-notes-site build examples/topology/notes.tex --out site --pdf examples/topology/notes.pdf
-math-notes-site build examples/topology/notes.tex --out site --no-pdf
-```
-
-## Open Locally
-
-Serve the generated static files:
+Serve the generated files locally:
 
 ```bash
 python -m http.server --directory site 8000
@@ -100,9 +53,143 @@ Then visit:
 http://localhost:8000
 ```
 
+## Quickstart: Multiple Courses
+
+A directory build recursively discovers `.tex` files and merges them into one site:
+
+```bash
+math-notes-site build examples/courses --out site
+```
+
+Example layout:
+
+```text
+examples/courses/
+├─ topology/
+│  └─ notes.tex
+├─ complex-analysis/
+│  └─ notes.tex
+└─ dynamical-systems/
+   └─ notes.tex
+```
+
+Each file should preferably define a course:
+
+```tex
+\mnCourse{id=topology,title={Topology}}
+```
+
+If a file has no `\mnCourse`, the course id and title are inferred from the parent folder name. Item ids are still globally unique across the whole site.
+
+## PDF Workflow
+
+The website can link to a compiled PDF.
+
+```bash
+cd examples/topology
+pdflatex notes.tex
+cd ../..
+math-notes-site build examples/topology/notes.tex --out site
+```
+
+If `notes.pdf` exists next to `notes.tex`, it is copied to:
+
+```text
+site/assets/pdfs/notes.pdf
+```
+
+For directory builds, PDFs are detected per course and copied under:
+
+```text
+site/assets/pdfs/<course-id>/
+```
+
+You can also pass a PDF explicitly or disable PDF handling:
+
+```bash
+math-notes-site build examples/topology/notes.tex --out site --pdf examples/topology/notes.pdf
+math-notes-site build examples/topology/notes.tex --out site --no-pdf
+```
+
+## LaTeX Package Usage
+
+Use the package from a notes file:
+
+```tex
+\documentclass{article}
+\usepackage{../../latex/mathnotessite}
+
+\begin{document}
+\mnCourse{id=topology,title={Topology}}
+\mnChapter{id=compactness,number=4,title={Compactness}}
+\mnSection{id=heine-borel-section,number=4.1,title={Heine--Borel Theorem}}
+
+\begin{mnTheorem}[
+id=heine-borel,
+title={Heine--Borel Theorem},
+tags={compactness,Rn,closed,bounded},
+uses={bolzano-weierstrass,closed-subsets}
+]
+A subset $K \subset \mathbb{R}^n$ is compact if and only if it is closed and bounded.
+\end{mnTheorem}
+
+\begin{mnProof}
+Proof text can remain ordinary LaTeX.
+\end{mnProof}
+\end{document}
+```
+
+The package accepts metadata keys used by the extractor and renders readable theorem-like blocks in the PDF.
+
+## Semantic Environments
+
+Supported note environments:
+
+```tex
+\begin{mnDefinition}[id=compact-space,title={Compact space},tags={topology,compactness}]
+A topological space $X$ is compact if every open cover has a finite subcover.
+\end{mnDefinition}
+
+\begin{mnExercise}[id=compact-exercise,title={Finite subcovers},uses={compact-space}]
+Show that every finite space is compact.
+\end{mnExercise}
+
+\begin{mnSolution}
+Use the whole finite cover and discard duplicates.
+\end{mnSolution}
+```
+
+Currently supported environments are `mnDefinition`, `mnTheorem`, `mnLemma`, `mnProposition`, `mnCorollary`, `mnProof`, `mnExample`, `mnExercise`, `mnSolution`, and `mnNotation`.
+
+Supported structure commands are `\mnCourse{...}`, `\mnChapter{...}`, and `\mnSection{...}`.
+
+## Generated Output
+
+A build writes plain static files such as:
+
+```text
+site/
+├─ index.html
+├─ items/<item-id>.html
+├─ theorems/index.html
+├─ definitions/index.html
+├─ exercises/index.html
+├─ examples/index.html
+├─ notation/index.html
+├─ tags/index.html
+├─ tags/<tag>.html
+├─ graph.html
+├─ search.json
+├─ data.json
+└─ assets/
+   ├─ style.css
+   ├─ search.js
+   └─ pdfs/
+```
+
 ## Diagnostics
 
-The build command reports warnings and errors for common authoring issues such as duplicate ids, generated ids, broken dependencies, unattached proofs or solutions, empty bodies, unsupported `mn...` environments, and invalid metadata.
+The build command prints warnings and errors for common authoring mistakes:
 
 ```bash
 math-notes-site build examples/topology/notes.tex --out site --strict
@@ -110,16 +197,46 @@ math-notes-site build examples/topology/notes.tex --out site --diagnostics-json 
 math-notes-site build examples/topology/notes.tex --out site --allow-errors
 ```
 
+Examples of checks:
+
+- duplicate item ids
+- broken `uses={...}` dependencies
+- missing titles or empty bodies
+- proof blocks without a previous theorem-like item
+- solution blocks without a previous exercise
+- unsupported custom `mn...` environments
+- invalid metadata syntax
+
 `--strict` treats warnings as build-blocking. `--allow-errors` renders anyway after printing diagnostics.
 
-## Development
-
-Run tests with:
+## Development Setup
 
 ```bash
-pytest
+pip install -e ".[dev]"
+python -m pytest
 ```
 
-The LaTeX extractor is intentionally narrow. It only supports the `mnDefinition`, `mnTheorem`, `mnLemma`, `mnProposition`, `mnCorollary`, `mnProof`, `mnExample`, `mnExercise`, `mnSolution`, and `mnNotation` environments.
+Run the smoke test script:
 
-For document structure, `.tex` files may use `\mnCourse{...}`, `\mnChapter{...}`, and `\mnSection{...}` with `id`, `title`, and optional `number` metadata. Items are assigned to the current section until another section command appears.
+```bash
+scripts/smoke_test.sh
+```
+
+Or run the same checks manually:
+
+```bash
+python -m pytest
+math-notes-site build examples/topology/notes.tex --out site
+math-notes-site build examples/courses --out site-multicourse
+```
+
+## Roadmap
+
+- Better semantic LaTeX coverage while keeping extraction predictable.
+- Richer theorem dependency views and notation indexes.
+- Optional PDF page anchors or source links.
+- More diagnostics and authoring guidance.
+- Packaging hardening for distribution beyond editable installs.
+- Eventually, carefully scoped import tools for existing LaTeX notes.
+
+Arbitrary LaTeX parsing is intentionally out of scope for the current parser.

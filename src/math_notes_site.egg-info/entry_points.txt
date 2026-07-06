@@ -1,2 +1,0 @@
-[console_scripts]
-math-notes-site = math_notes_site.cli:app

@@ -5,13 +5,26 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "math-notes-site"
 version = "0.1.0"
-description = "Static site generator for mathematical lecture notes."
+description = "Static site generator for semantic mathematical lecture notes."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
   { name = "math-notes-site contributors" }
 ]
 license = { text = "MIT" }
+keywords = ["latex", "math", "notes", "static-site-generator", "theorems"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Documentation",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
 dependencies = [
   "jinja2>=3.1",
   "pydantic>=2.0",
@@ -26,6 +39,7 @@ dev = [
 
 [project.scripts]
 math-notes-site = "math_notes_site.cli:app"
+
 
 [tool.setuptools.packages.find]
 where = ["src"]
