@@ -19,6 +19,25 @@ Mathematical lecture notes usually contain more structure than a PDF can expose:
 - Plain static output: HTML, CSS, JavaScript, MathJax, and Mermaid. No server or frontend framework.
 - A small LaTeX package, `latex/mathnotessite.sty`, so semantic notes still compile with LaTeX.
 
+## Live Demo
+
+Demo link placeholder: `https://<owner>.github.io/<repo>/`
+
+The live demo is generated from `examples/courses` by the `GitHub Pages Demo` workflow. On every push to `main`, the workflow installs the package, runs:
+
+```bash
+math-notes-site build examples/courses --out site
+```
+
+and deploys the generated `site/` directory to GitHub Pages.
+
+To enable this in a repository:
+
+1. Open the repository on GitHub.
+2. Go to **Settings > Pages**.
+3. Set **Build and deployment > Source** to **GitHub Actions**.
+4. Push to `main` and wait for the `GitHub Pages Demo` workflow to finish.
+
 ## Installation
 
 Install in editable mode with development dependencies:

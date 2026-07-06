@@ -52,3 +52,5 @@ math-notes-site build examples/courses --out site-multicourse
 ```
 
 Directory builds recursively discover `.tex` files, merge courses by `\mnCourse` id, and generate global search, tags, collections, and dependency graph pages.
+
+This multi-course example also powers the GitHub Pages live demo. The deployment workflow builds `examples/courses` into `site/` during the GitHub Actions run.
